@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>Blushy · Cuéntanos qué usas</title>
-<meta name="description" content="Cuéntanos qué maquillaje usas y te lo traemos a Florencia. Clientas fijas Blushy.">
+<title>Blushy · Abre tu cosmetiquera</title>
+<meta name="description" content="Cuéntanos qué maquillaje usas y qué te gustaría encontrar en Blushy, Florencia. Un minuto, casi todo es de tocar.">
 <meta name="theme-color" content="#FBEEF2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blushy Makeup &amp; Beauty">
-<meta property="og:title" content="Blushy · Cuéntanos qué maquillaje usas">
-<meta property="og:description" content="2 minutos. Te traemos tus productos y te avisamos primero de lo nuevo.">
+<meta property="og:title" content="Blushy · Abre tu cosmetiquera">
+<meta property="og:description" content="Cuéntanos qué maquillaje usas. Un minuto, casi todo es de tocar.">
 <meta property="og:url" content="https://blushymakeup.github.io/tienda/encuesta.html">
 <meta property="og:image" content="https://blushymakeup.github.io/tienda/img/compartir.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,202 +29,393 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg)}
-body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left)) 40px}
-.wrap{max-width:620px;margin:0 auto}
-button,input,select,textarea{font:inherit;color:inherit}
+body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;padding:0 max(18px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.hero{margin-top:16px;border-radius:26px;padding:22px 20px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#FFF6F8 0%,#F9DDE5 55%,#F2C6D3 100%);border:1px solid var(--line)}
-.hero img{width:min(190px,56%);height:auto;display:block;margin:0 auto}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,6vw,32px);line-height:1.15;margin:8px 0 0;color:var(--wine);text-wrap:balance}
-.hero h1 em{color:var(--rose)}
-.hero p{margin:8px auto 0;max-width:40ch;color:var(--muted);font-size:14px}
-.card{margin-top:14px;background:var(--paper);border-radius:20px;padding:18px 16px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(90,24,56,.06)}
-.card h2{margin:0 0 4px;font-family:var(--display);font-style:italic;font-weight:600;font-size:21px;color:var(--wine)}
-.card .hint{margin:0 0 10px;font-size:13px;color:var(--muted)}
-label.f{display:block;font-size:13.5px;font-weight:500;margin:12px 0 5px}
-input[type=text],input[type=tel],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--rose)}
-textarea{resize:vertical;min-height:70px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips label{display:inline-flex}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer}
-.chips input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
-.prod{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:12px}
-.prod:first-of-type{border-top:0;margin-top:0;padding-top:0}
-.prod b{display:block;font-size:15px;color:var(--wine)}
-.prod .two{margin-top:6px;grid-template-columns:1.35fr 1fr}
-.ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:4px}
-.ok input{margin-top:3px;width:18px;height:18px;accent-color:var(--wine);flex:0 0 auto}
-.send{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:18px;padding:16px;background:#25D366;color:#fff;font-weight:600;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(37,211,102,.3)}
-.send:disabled{opacity:.5;cursor:default}
-.err{color:#B42335;font-size:13px;margin:8px 0 0;text-align:center}
-.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px}
-.foot a{color:var(--wine)}
+[hidden]{display:none!important}
+
+/* Portada */
+.cover{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0 24px}
+.cover img{width:min(210px,58%);height:auto;display:block}
+.cover h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,11.5vw,58px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 0;color:var(--wine)}
+.cover p{margin:14px 0 0;max-width:34ch;font-size:16px;color:var(--muted)}
+.shelf{display:flex;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.shelf li{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--line)}
+.shelf li:nth-child(even){background:var(--wine);box-shadow:none}
+.shelf svg{width:24px;height:24px;fill:none;stroke:var(--rose);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.shelf li:nth-child(even) svg{stroke:var(--blush)}
+.start{margin-top:30px;border:0;border-radius:18px;padding:17px 20px;background:var(--wine);color:#fff;font-weight:600;font-size:17px;cursor:pointer;width:100%;box-shadow:0 10px 24px rgba(90,24,56,.22)}
+.cover small{display:block;margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* Barra de avance */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 6px}
+.bar{height:6px;border-radius:99px;background:var(--blush);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-c),var(--rose));transition:width .35s ease}
+.top .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px;min-height:36px}
+.back{background:none;border:0;padding:8px 10px 8px 0;color:var(--wine);font-weight:500;font-size:14px;cursor:pointer}
+.count{font-size:12.5px;color:var(--muted)}
+
+/* Pasos */
+main{flex:1;padding-bottom:8px}
+.step{display:none}
+.step.on{display:block;animation:entra .26s ease}
+@keyframes entra{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.step h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,7.6vw,36px);line-height:1.1;margin:8px 0 6px;color:var(--wine)}
+.hint{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.q{font-weight:600;font-size:15px;margin:24px 0 9px}
+.q small{font-weight:400;color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{appearance:none;position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 4px 10px;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;font-size:12.5px;font-weight:500;line-height:1.2;text-align:center;color:var(--ink);cursor:pointer;transition:transform .12s ease}
+.tile svg{width:32px;height:32px;flex:0 0 auto;fill:none;stroke:var(--rose);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile:active{transform:scale(.96)}
+.tile[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.tile[aria-pressed="true"] svg{stroke:var(--blush)}
+.tile[aria-pressed="true"]::after{content:"";position:absolute;top:7px;right:7px;width:17px;height:17px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5' fill='none' stroke='%235A1838' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.bag{margin:14px 0 0;font-size:14px;color:var(--muted);min-height:21px}
+.bag b{color:var(--wine)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:transform .12s ease}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+
+.tones{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tone{appearance:none;border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:var(--muted);cursor:pointer}
+.tone i{width:clamp(44px,13vw,56px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 0 0 1.5px var(--line);transition:box-shadow .15s ease}
+.tone[aria-pressed="true"]{color:var(--wine);font-weight:600}
+.tone[aria-pressed="true"] i{box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--wine)}
+
+label.f{display:block;font-weight:600;font-size:15px;margin:22px 0 8px}
+label.f small{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--rose)}
+textarea{resize:vertical;min-height:84px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label.f{margin-top:18px}
+.opc{margin:8px 0 0;font-size:12.500px;color:var(--muted)}
+
+.ok{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:22px;cursor:pointer}
+.ok input{margin:2px 0 0;width:22px;height:22px;accent-color:var(--wine);flex:0 0 auto}
+.err{color:#B42335;font-size:13.5px;font-weight:500;margin:12px 0 0}
+
+/* Botones de abajo */
+.nav{position:sticky;bottom:0;z-index:4;padding:22px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(251,238,242,0),var(--bg) 34%)}
+.next{width:100%;border:0;border-radius:18px;padding:16px;background:var(--wine);color:#fff;font-weight:600;font-size:16.5px;cursor:pointer;box-shadow:0 10px 24px rgba(90,24,56,.2)}
+.send{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;padding:16px;background:#1FAF57;color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 10px 24px rgba(31,175,87,.3)}
+.send svg{width:22px;height:22px;flex:0 0 auto}
+.after{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.after a{color:var(--wine)}
+
+/* Gracias */
+.done{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+.done h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,44px);line-height:1.06;margin:0;color:var(--wine)}
+.done p{margin:14px 0 0;font-size:16px;color:var(--muted);max-width:36ch}
+.done .send{margin-top:26px}
+.done .link{display:inline-block;margin-top:18px;color:var(--wine);font-weight:500}
+
+@media (min-width:480px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i,.tile,.chip,.tone i{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section class="hero">
+
+  <section class="cover" id="cover">
     <img src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="640" height="435">
-    <h1>Cuéntanos qué usas y <em>te lo traemos</em></h1>
-    <p>Toma 2 minutos. Así sabemos qué traer en el próximo pedido y te avisamos primero cuando llegue lo tuyo.</p>
+    <h1>Abre tu cosmetiquera</h1>
+    <p>Cuéntanos qué maquillaje usas y qué te gustaría encontrar. Así traemos a Florencia lo que de verdad quieres.</p>
+    <ul class="shelf" id="shelf" aria-hidden="true"></ul>
+    <button class="start" id="start" type="button">Empezar</button>
+    <small>Un minuto. Casi todo es de tocar, no de escribir.</small>
   </section>
 
-  <form id="f" novalidate>
-    <section class="card">
-      <h2>Sobre ti</h2>
-      <label class="f" for="nombre">Nombre *</label>
-      <input type="text" id="nombre" autocomplete="name" required placeholder="Ej: Laura Gómez">
-      <div class="two">
-        <div><label class="f" for="barrio">Barrio o municipio</label><input type="text" id="barrio" placeholder="Ej: La Estrella"></div>
-        <div><label class="f" for="cumple">Cumpleaños</label><input type="text" id="cumple" placeholder="Día y mes"></div>
+  <div id="flow" hidden>
+    <div class="top">
+      <div class="bar" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div>
+      <div class="row">
+        <button class="back" id="back" type="button">‹ Atrás</button>
+        <span class="count" id="count"></span>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <h2>Tu piel</h2>
-      <label class="f">Tipo de piel</label>
-      <div class="chips" data-name="Tipo de piel" data-one>
-        <label><input type="radio" name="piel" value="Seca"><span>Seca</span></label>
-        <label><input type="radio" name="piel" value="Grasa"><span>Grasa</span></label>
-        <label><input type="radio" name="piel" value="Mixta"><span>Mixta</span></label>
-        <label><input type="radio" name="piel" value="Normal"><span>Normal</span></label>
-        <label><input type="radio" name="piel" value="Sensible"><span>Sensible</span></label>
-        <label><input type="radio" name="piel" value="No sé"><span>No sé</span></label>
-      </div>
-      <label class="f">Tono de piel</label>
-      <div class="chips" data-name="Tono de piel" data-one>
-        <label><input type="radio" name="tono" value="Claro"><span>Claro</span></label>
-        <label><input type="radio" name="tono" value="Medio"><span>Medio</span></label>
-        <label><input type="radio" name="tono" value="Trigueño"><span>Trigueño</span></label>
-        <label><input type="radio" name="tono" value="Moreno"><span>Moreno</span></label>
-        <label><input type="radio" name="tono" value="Oscuro"><span>Oscuro</span></label>
-      </div>
-      <label class="f">¿Qué te preocupa más?</label>
-      <div class="chips" data-name="Le preocupa">
-        <label><input type="checkbox" value="Ojeras"><span>Ojeras</span></label>
-        <label><input type="checkbox" value="Brillo / grasa"><span>Brillo / grasa</span></label>
-        <label><input type="checkbox" value="Granitos o marcas"><span>Granitos o marcas</span></label>
-        <label><input type="checkbox" value="Manchas"><span>Manchas</span></label>
-        <label><input type="checkbox" value="Que no dure el maquillaje"><span>Que no dure</span></label>
-        <label><input type="checkbox" value="Resequedad"><span>Resequedad</span></label>
-      </div>
-    </section>
+    <main>
+      <section class="step" data-step="uso" aria-labelledby="h-uso">
+        <h2 id="h-uso" tabindex="-1">¿Qué hay en tu cosmetiquera?</h2>
+        <p class="hint">Toca todo lo que usas, así sea de vez en cuando.</p>
+        <div class="grid" id="g-uso"></div>
+        <p class="bag" id="bag" aria-live="polite"></p>
+      </section>
 
-    <section class="card">
-      <h2>Lo que usas hoy</h2>
-      <p class="hint">Escribe la marca y el tono que usas. Si no usas ese producto, déjalo en blanco.</p>
-      <div id="prods"></div>
-    </section>
+      <section class="step" data-step="piel" aria-labelledby="h-piel">
+        <h2 id="h-piel" tabindex="-1">Hablemos de tu piel</h2>
+        <p class="hint">Con esto sabemos qué tonos traer.</p>
+        <p class="q" id="q-tono">¿Cuál se parece más a tu tono?</p>
+        <div class="tones" id="g-tono" role="group" aria-labelledby="q-tono"></div>
+        <p class="q" id="q-piel">¿Cómo es tu piel?</p>
+        <div class="chips" id="g-piel" role="group" aria-labelledby="q-piel"></div>
+        <p class="q" id="q-preo">¿Qué te gustaría mejorar? <small>Puedes tocar varias</small></p>
+        <div class="chips" id="g-preocupa" role="group" aria-labelledby="q-preo"></div>
+      </section>
 
-    <section class="card">
-      <h2>Tus marcas</h2>
-      <label class="f">¿Qué marcas te gustan o has usado?</label>
-      <div class="chips" data-name="Marcas que le gustan">
-        <label><input type="checkbox" value="Bloomshell"><span>Bloomshell</span></label>
-        <label><input type="checkbox" value="Atenea"><span>Atenea</span></label>
-        <label><input type="checkbox" value="Ani-K"><span>Ani-K</span></label>
-        <label><input type="checkbox" value="Montoc"><span>Montoc</span></label>
-        <label><input type="checkbox" value="Lula"><span>Lula</span></label>
-        <label><input type="checkbox" value="Trendy"><span>Trendy</span></label>
-        <label><input type="checkbox" value="Samy"><span>Samy</span></label>
-        <label><input type="checkbox" value="Prosa"><span>Prosa</span></label>
-        <label><input type="checkbox" value="Majikal"><span>Majikal</span></label>
-        <label><input type="checkbox" value="Ruby Rose"><span>Ruby Rose</span></label>
-        <label><input type="checkbox" value="Maybelline"><span>Maybelline</span></label>
-        <label><input type="checkbox" value="Vogue"><span>Vogue</span></label>
-      </div>
-      <label class="f" for="otras">¿Otra marca?</label>
-      <input type="text" id="otras" placeholder="Ej: Sheglam, OG, Girly…">
-      <label class="f" for="traer">¿Qué producto quieres y no consigues en Florencia?</label>
-      <textarea id="traer" placeholder="Ej: corrector Atenea tono Cinnamon, pestañina café…"></textarea>
-    </section>
+      <section class="step" data-step="tonos" aria-labelledby="h-tonos">
+        <h2 id="h-tonos" tabindex="-1">¿Cuál usas hoy?</h2>
+        <p class="hint">Escribe la marca y, si te acuerdas, el tono. Si no te acuerdas, sigue de largo.</p>
+        <div id="f-base">
+          <label class="f" for="base">Tu base</label>
+          <input type="text" id="base" data-k="base" placeholder="Ej: Atenea tono 03" autocomplete="off">
+        </div>
+        <div id="f-corrector">
+          <label class="f" for="corrector">Tu corrector</label>
+          <input type="text" id="corrector" data-k="corrector" placeholder="Ej: Bloomshell vainilla" autocomplete="off">
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>Cómo compras</h2>
-      <label class="f">¿Cada cuánto compras maquillaje?</label>
-      <div class="chips" data-name="Compra maquillaje" data-one>
-        <label><input type="radio" name="cada" value="Cada mes"><span>Cada mes</span></label>
-        <label><input type="radio" name="cada" value="Cada 2 o 3 meses"><span>Cada 2 o 3 meses</span></label>
-        <label><input type="radio" name="cada" value="Cuando se me acaba"><span>Cuando se me acaba</span></label>
-        <label><input type="radio" name="cada" value="En fechas especiales"><span>En fechas especiales</span></label>
-      </div>
-      <label class="f">¿Cuánto gastas más o menos al mes?</label>
-      <div class="chips" data-name="Gasto al mes" data-one>
-        <label><input type="radio" name="gasto" value="Menos de $50.000"><span>Menos de $50.000</span></label>
-        <label><input type="radio" name="gasto" value="$50.000 a $100.000"><span>$50.000 a $100.000</span></label>
-        <label><input type="radio" name="gasto" value="$100.000 a $200.000"><span>$100.000 a $200.000</span></label>
-        <label><input type="radio" name="gasto" value="Más de $200.000"><span>Más de $200.000</span></label>
-      </div>
-      <label class="f">¿Cómo prefieres recibir?</label>
-      <div class="chips" data-name="Prefiere recibir">
-        <label><input type="checkbox" value="Domicilio"><span>Domicilio</span></label>
-        <label><input type="checkbox" value="Recoger"><span>Recoger</span></label>
-        <label><input type="checkbox" value="Tienda física"><span>En una tienda física</span></label>
-      </div>
-      <label class="f">¿Qué te animaría a comprarnos siempre?</label>
-      <div class="chips" data-name="Le animaría">
-        <label><input type="checkbox" value="Descuento de clienta fija"><span>Descuento de clienta fija</span></label>
-        <label><input type="checkbox" value="Regalo en mi cumpleaños"><span>Regalo en mi cumpleaños</span></label>
-        <label><input type="checkbox" value="Que me avisen cuando llegue lo mío"><span>Que me avisen cuando llegue lo mío</span></label>
-        <label><input type="checkbox" value="Muestras para probar tonos"><span>Muestras para probar tonos</span></label>
-        <label><input type="checkbox" value="Combos"><span>Combos</span></label>
-      </div>
-    </section>
+      <section class="step" data-step="marcas" aria-labelledby="h-marcas">
+        <h2 id="h-marcas" tabindex="-1">¿Qué marcas te gustan?</h2>
+        <p class="hint">Las que usas o las que te llaman la atención.</p>
+        <div class="chips" id="g-marcas" role="group" aria-labelledby="h-marcas"></div>
+        <label class="f" for="otra">¿Otra marca? <small>Opcional</small></label>
+        <input type="text" id="otra" data-k="otra" placeholder="Ej: Sheglam, OG, Purpure" autocomplete="off">
+      </section>
 
-    <section class="card">
-      <label class="ok"><input type="checkbox" id="acepto"><span>Acepto que Blushy guarde estas respuestas y me escriba por WhatsApp con novedades y promociones. Puedo pedir que me borren cuando quiera.</span></label>
-      <button class="send" id="send" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>Enviar por WhatsApp</button>
-      <p class="err" id="err" hidden></p>
-    </section>
-  </form>
-  <p class="foot">Se abre WhatsApp con tus respuestas escritas: solo dale enviar.<br>¿Quieres ver los productos? <a href="./">Tienda Blushy</a></p>
+      <section class="step" data-step="quiere" aria-labelledby="h-quiere">
+        <h2 id="h-quiere" tabindex="-1">¿Qué te gustaría que trajéramos?</h2>
+        <p class="hint">Toca lo que comprarías si lo tuviéramos.</p>
+        <div class="chips" id="g-quiere" role="group" aria-labelledby="h-quiere"></div>
+        <label class="f" for="noconsigo">¿Algo que buscas y no consigues en Florencia? <small>Opcional</small></label>
+        <textarea id="noconsigo" data-k="noConsigo" placeholder="Ej: pestañina café, corrector Atenea Cinnamon"></textarea>
+      </section>
+
+      <section class="step" data-step="compras" aria-labelledby="h-compras">
+        <h2 id="h-compras" tabindex="-1">¿Cómo compras tu maquillaje?</h2>
+        <p class="q" id="q-donde">¿Dónde lo compras? <small>Puedes tocar varias</small></p>
+        <div class="chips" id="g-donde" role="group" aria-labelledby="q-donde"></div>
+        <p class="q" id="q-gasto">¿Cuánto gastas más o menos al mes?</p>
+        <div class="chips" id="g-gasto" role="group" aria-labelledby="q-gasto"></div>
+        <p class="q" id="q-anima">¿Qué te haría volver a comprarnos? <small>Puedes tocar varias</small></p>
+        <div class="chips" id="g-anima" role="group" aria-labelledby="q-anima"></div>
+      </section>
+
+      <section class="step" data-step="enviar" aria-labelledby="h-enviar">
+        <h2 id="h-enviar" tabindex="-1">Ya casi. ¿Cómo te llamas?</h2>
+        <p class="hint">Para saber de quién son las respuestas y avisarte cuando llegue lo tuyo.</p>
+        <label class="f" for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" data-k="nombre" autocomplete="name" placeholder="Ej: Laura Gómez">
+        <div class="two">
+          <div><label class="f" for="cumple">Cumpleaños</label><input type="text" id="cumple" data-k="cumple" placeholder="Día y mes" autocomplete="off"></div>
+          <div><label class="f" for="barrio">Barrio</label><input type="text" id="barrio" data-k="barrio" placeholder="Ej: La Estrella" autocomplete="off"></div>
+        </div>
+        <p class="opc">El cumpleaños y el barrio son opcionales.</p>
+        <label class="ok"><input type="checkbox" id="acepto"><span>Acepto que Blushy guarde estas respuestas y me escriba por WhatsApp con novedades y promociones. Puedo pedir que me borren cuando quiera.</span></label>
+        <p class="err" id="err" role="alert" hidden></p>
+      </section>
+    </main>
+
+    <div class="nav">
+      <button class="next" id="next" type="button">Siguiente</button>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>
+        Enviar por WhatsApp
+      </a>
+      <p class="after" id="after" hidden>Se abre WhatsApp con tus respuestas ya escritas. Solo dale enviar.</p>
+    </div>
+  </div>
+
+  <section class="done" id="done" hidden>
+    <h2 id="h-done" tabindex="-1">Gracias. Falta darle enviar en WhatsApp</h2>
+    <p>Tus respuestas quedaron escritas en el chat de Blushy. Cuando le des enviar, nos llegan.</p>
+    <a class="send" id="resend" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+    <a class="link" href="./">Ver la tienda Blushy</a>
+  </section>
+
 </div>
 <script>
 const PHONE = "573227985943";
-const PRODS = [
-  ["Base", "Ej: My Foundation", "Ej: Beige"],
-  ["Corrector", "Ej: Atenea", "Ej: Vainilla"],
-  ["Polvo", "Ej: Set Powder", "Ej: Traslúcido"],
-  ["Rubor", "Ej: Jelly Glow", "Ej: Sonrojadita"],
-  ["Pestañina", "Ej: Prosa", "Ej: Negra"],
-  ["Cejas (lápiz, gel o betún)", "Ej: Bloom Definer", "Ej: 02 café"],
-  ["Labios (gloss, tinta o labial)", "Ej: Lip Oil Trendy", "Ej: Rosado"],
-  ["Fijador", "Ej: Bloom Fix", ""],
-  ["Cuidado de la piel (limpiador, protector)", "Ej: Bloom Cleanser", ""]
+
+// Dibujos de cada producto (trazo de 24 × 24)
+const IC = {
+  base: '<path d="M8 10h8v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M10 10V6h4v4"/><path d="M12 6V3h3"/>',
+  corrector: '<path d="M6 11h5v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M7 11V8h3v3"/><path d="M17 3v9"/><path d="M15.5 12h3v3a1.5 1.5 0 0 1-3 0z"/>',
+  polvo: '<circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="4.2"/><path d="M9 4.6h6"/>',
+  rubor: '<circle cx="12" cy="12" r="9"/><path d="M12 16c-2.700-1.900-4.100-3.300-4.100-4.900a2 2 0 0 1 4.100-.7 2 2 0 0 1 4.100.7c0 1.600-1.400 3-4.100 4.900z"/>',
+  iluminador: '<path d="M11 3l1.900 5.600L18.500 10.500l-5.600 1.900L11 18l-1.900-5.600L3.500 10.500l5.600-1.900z"/><path d="M18.500 15l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>',
+  contorno: '<path d="M12 3c3.800 0 6.300 3 6.300 7.300S15.300 21 12 21s-6.300-6.400-6.300-10.700S8.200 3 12 3z"/><path d="M15.500 10.500 13 15.500"/><path d="M8.500 10.500 11 15.500"/>',
+  pestanina: '<path d="M4 20l7-7"/><path d="M10.500 13.500l7-7a1.800 1.800 0 0 1 2.500 2.500l-7 7z"/><path d="M13.500 9l3 3"/><path d="M15.500 7l3 3"/>',
+  delineador: '<path d="M4 20l1.500-5L16 4.500a2.100 2.100 0 0 1 3 3L8.500 18z"/><path d="M14 6.500l3.500 3.500"/>',
+  cejas: '<path d="M3 9.500c4.500-4 12-4.500 18-.5"/><path d="M5 15.500c3.200-2.700 10.800-2.700 14 0-3.200 2.700-10.800 2.700-14 0z"/><circle cx="12" cy="15.500" r="1.700"/>',
+  sombras: '<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M12 6v12"/><path d="M3 12h18"/>',
+  labial: '<path d="M8.500 13h7v7a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"/><path d="M10 13V7.500L14 4v9"/>',
+  gloss: '<path d="M9 10h6v8a3 3 0 0 1-6 0z"/><path d="M10 10V4h4v6"/><path d="M12 13.500v3.500"/>',
+  tinta: '<path d="M3 12c2.500-3 5-4.200 6.500-4.200 1 0 1.700.7 2.500.7s1.500-.7 2.500-.7c1.500 0 4 1.200 6.500 4.200-2.500 3.500-5.500 5-9 5s-6.500-1.500-9-5z"/><path d="M3 12c3 1 6 1.500 9 1.500s6-.5 9-1.500"/>',
+  fijador: '<path d="M7 11h8v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9 11V7h4v4"/><path d="M13 8h2"/><path d="M18 5v.01"/><path d="M20.500 7.500v.01"/><path d="M18 10v.01"/>',
+  primer: '<path d="M8 4h8l-1.200 13H9.200z"/><path d="M10 17v3.500h4V17"/>',
+  skincare: '<path d="M5.500 10.500h13v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M7 10.500V7h10v3.500"/><path d="M9.500 15h5"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.500"/><path d="M12 19.500V22"/><path d="M2 12h2.500"/><path d="M19.500 12H22"/><path d="M4.900 4.900l1.800 1.800"/><path d="M17.300 17.300l1.800 1.800"/><path d="M4.900 19.100l1.800-1.800"/><path d="M17.300 6.700l1.800-1.800"/>',
+  brochas: '<path d="M12 21.500v-6"/><path d="M10 15.500h4v-3.500h-4z"/><path d="M10 12c-1.700-3.200-1-6.700 2-9.500 3 2.800 3.700 6.300 2 9.500"/>'
+};
+const svg = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>';
+
+const USO = [
+  ["Base","base"],["Corrector","corrector"],["Polvo","polvo"],
+  ["Rubor","rubor"],["Iluminador","iluminador"],["Contorno o bronzer","contorno"],
+  ["Pestañina","pestanina"],["Delineador","delineador"],["Cejas","cejas"],
+  ["Sombras","sombras"],["Labial","labial"],["Brillo o gloss","gloss"],
+  ["Tinta de labios","tinta"],["Fijador","fijador"],["Primer","primer"],
+  ["Cuidado de la piel","skincare"],["Protector solar","sol"],["Brochas y esponjas","brochas"]
 ];
-const box = document.getElementById("prods");
-PRODS.forEach(([n, pm, pt], i) => {
-  const d = document.createElement("div"); d.className = "prod";
-  const b = document.createElement("b"); b.textContent = n;
-  const g = document.createElement("div"); g.className = "two";
-  const m = document.createElement("input"); m.type = "text"; m.id = "m" + i; m.placeholder = pm; m.setAttribute("aria-label", n + ": marca y producto");
-  const t = document.createElement("input"); t.type = "text"; t.id = "t" + i; t.placeholder = pt || "Tono (si aplica)"; t.setAttribute("aria-label", n + ": tono");
-  g.append(m, t); d.append(b, g); box.appendChild(d);
+const TONOS = [["Claro","#F3D9C6"],["Medio","#E3BB98"],["Trigueño","#C9966B"],["Moreno","#9B6B46"],["Oscuro","#6A432B"]];
+const OPC = {
+  piel: ["Grasa","Mixta","Seca","Normal","Sensible","No sé"],
+  preocupa: ["Ojeras","Brillo o grasa","Granitos o marcas","Manchas","Que el maquillaje no dure","Resequedad","Poros"],
+  marcas: ["Bloomshell","Atenea","Trendy","Ani-K","Montoc","Majikal","Lula","Prosa","Samy","Girly","Ruby Rose","Maybelline","Vogue","Bioaqua"],
+  quiere: ["Combos para regalar","Calendario de adviento","Kits de brochas","Más tonos de base y corrector","Tintas y brillos","Cuidado de la piel","Mascarillas","Pestañas postizas","Sombras y paletas","Productos para cejas","Bono de regalo"],
+  donde: ["En una tienda de maquillaje","A alguien que vende por WhatsApp","Por catálogo","Por internet","En droguería o supermercado"],
+  gasto: ["Menos de $50.000","$50.000 a $100.000","$100.000 a $200.000","Más de $200.000"],
+  anima: ["Descuento de clienta fija","Regalo en mi cumpleaños","Que me avisen cuando llegue lo mío","Muestras para probar tonos","Combos","Domicilio rápido"]
+};
+const MULTI = { preocupa:1, marcas:1, quiere:1, donde:1, anima:1 };
+
+const S = { uso:[], tono:"", piel:"", preocupa:[], base:"", corrector:"", marcas:[], otra:"", quiere:[], noConsigo:"", donde:[], gasto:"", anima:[], nombre:"", cumple:"", barrio:"" };
+const KEY = "blushy-cosmetiquera";
+try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g && typeof g === "object") for (const k in S) if (typeof g[k] === typeof S[k] && Array.isArray(g[k]) === Array.isArray(S[k])) S[k] = g[k]; } catch (e) {}
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+// Portada: una repisa con algunos de los dibujos
+["labial","pestanina","polvo","brochas","iluminador","gloss"].forEach(k => $("shelf").appendChild(mk("li", "", svg(k))));
+
+// Cosmetiquera
+const pintaBolsa = () => {
+  const n = S.uso.length;
+  $("bag").innerHTML = n ? "Llevas <b>" + n + (n === 1 ? " producto" : " productos") + "</b> en tu cosmetiquera." : "";
+};
+USO.forEach(([n, k]) => {
+  const b = mk("button", "tile", svg(k) + "<span></span>");
+  b.type = "button"; b.lastChild.textContent = n;
+  b.setAttribute("aria-pressed", S.uso.includes(n));
+  b.addEventListener("click", () => {
+    const i = S.uso.indexOf(n);
+    if (i < 0) S.uso.push(n); else S.uso.splice(i, 1);
+    b.setAttribute("aria-pressed", i < 0);
+    pintaBolsa(); guardar(); avance();
+  });
+  $("g-uso").appendChild(b);
 });
-const val = id => document.getElementById(id).value.trim();
-const chips = name => [...document.querySelectorAll('.chips[data-name="' + name + '"] input:checked')].map(x => x.value).join(", ");
-document.getElementById("f").addEventListener("submit", e => {
-  e.preventDefault();
-  const err = document.getElementById("err");
-  if (!val("nombre")) { err.textContent = "Escribe tu nombre para saber quién eres 💗"; err.hidden = false; document.getElementById("nombre").focus(); return; }
-  if (!document.getElementById("acepto").checked) { err.textContent = "Marca la casilla de autorización para poder enviarlo."; err.hidden = false; return; }
-  err.hidden = true;
-  const L = ["Hola Blushy 💗, estas son mis respuestas ✨", ""];
+pintaBolsa();
+
+// Tonos de piel
+TONOS.forEach(([n, c]) => {
+  const b = mk("button", "tone", "<i></i><span></span>");
+  b.type = "button"; b.firstChild.style.background = c; b.lastChild.textContent = n;
+  b.setAttribute("aria-pressed", S.tono === n);
+  b.addEventListener("click", () => {
+    S.tono = S.tono === n ? "" : n;
+    [...$("g-tono").children].forEach(x => x.setAttribute("aria-pressed", x === b && S.tono === n));
+    guardar();
+  });
+  $("g-tono").appendChild(b);
+});
+
+// Opciones de tocar
+Object.keys(OPC).forEach(k => {
+  const box = $("g-" + k);
+  OPC[k].forEach(n => {
+    const b = mk("button", "chip"); b.type = "button"; b.textContent = n;
+    b.setAttribute("aria-pressed", MULTI[k] ? S[k].includes(n) : S[k] === n);
+    b.addEventListener("click", () => {
+      if (MULTI[k]) {
+        const i = S[k].indexOf(n);
+        if (i < 0) S[k].push(n); else S[k].splice(i, 1);
+        b.setAttribute("aria-pressed", i < 0);
+      } else {
+        S[k] = S[k] === n ? "" : n;
+        [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b && S[k] === n));
+      }
+      guardar();
+    });
+    box.appendChild(b);
+  });
+});
+
+// Campos de escribir
+document.querySelectorAll("[data-k]").forEach(i => {
+  i.value = S[i.dataset.k] || "";
+  i.addEventListener("input", () => { S[i.dataset.k] = i.value; guardar(); if (paso() === "enviar") armarEnlace(); });
+});
+
+// Pasos
+const ORDEN = ["uso","piel","tonos","marcas","quiere","compras","enviar"];
+const visibles = () => ORDEN.filter(s => s !== "tonos" || S.uso.includes("Base") || S.uso.includes("Corrector"));
+let actual = "uso";
+const paso = () => actual;
+
+function avance() {
+  const v = visibles(), i = Math.max(0, v.indexOf(actual)), pct = Math.round((i + 1) / v.length * 100);
+  $("bar").style.width = pct + "%"; $("pb").setAttribute("aria-valuenow", pct);
+  $("count").textContent = "Paso " + (i + 1) + " de " + v.length;
+}
+function mostrar(id, foco) {
+  const v = visibles();
+  if (!v.includes(id)) id = v[Math.min(v.length - 1, Math.max(0, ORDEN.indexOf(id)))];
+  actual = id;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s.dataset.step === id));
+  avance();
+  if (id === "tonos") { $("f-base").hidden = !S.uso.includes("Base"); $("f-corrector").hidden = !S.uso.includes("Corrector"); }
+  const fin = id === "enviar";
+  $("next").hidden = fin; $("send").hidden = !fin; $("after").hidden = !fin;
+  if (fin) armarEnlace();
+  window.scrollTo(0, 0);
+  if (foco) { const h = document.querySelector('.step.on h2'); if (h) h.focus({ preventScroll: true }); }
+}
+$("start").addEventListener("click", () => { $("cover").hidden = true; $("flow").hidden = false; mostrar("uso", true); });
+$("next").addEventListener("click", () => { const v = visibles(); mostrar(v[v.indexOf(actual) + 1] || "enviar", true); });
+$("back").addEventListener("click", () => {
+  const v = visibles(), i = v.indexOf(actual);
+  if (i <= 0) { $("flow").hidden = true; $("cover").hidden = false; window.scrollTo(0, 0); }
+  else mostrar(v[i - 1], true);
+});
+document.querySelectorAll('.step input[type=text]').forEach(i => i.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); if (actual !== "enviar") $("next").click(); else i.blur(); }
+}));
+
+// Mensaje de WhatsApp
+function mensaje() {
+  const t = s => (s || "").trim();
+  const L = ["Hola Blushy 💗 Estas son mis respuestas:", ""];
   const add = (k, v) => { if (v) L.push("*" + k + ":* " + v); };
-  add("Nombre", val("nombre")); add("Barrio", val("barrio")); add("Cumpleaños", val("cumple"));
-  add("Piel", chips("Tipo de piel")); add("Tono", chips("Tono de piel")); add("Me preocupa", chips("Le preocupa"));
-  const usa = PRODS.map(([n], i) => { const m = val("m" + i), t = val("t" + i); return (m || t) ? "• " + n + ": " + [m, t].filter(Boolean).join(" · ") : ""; }).filter(Boolean);
-  if (usa.length) { L.push("", "*Lo que uso:*", ...usa, ""); }
-  add("Marcas que me gustan", [chips("Marcas que le gustan"), val("otras")].filter(Boolean).join(", "));
-  add("Quiero y no consigo", val("traer"));
-  add("Compro", chips("Compra maquillaje")); add("Gasto al mes", chips("Gasto al mes"));
-  add("Prefiero", chips("Prefiere recibir")); add("Me animaría", chips("Le animaría"));
+  add("Nombre", t(S.nombre));
+  add("Uso", S.uso.join(", "));
+  add("Tono de piel", S.tono); add("Tipo de piel", S.piel);
+  add("Quiero mejorar", S.preocupa.join(", "));
+  if (S.uso.includes("Base")) add("Mi base", t(S.base));
+  if (S.uso.includes("Corrector")) add("Mi corrector", t(S.corrector));
+  add("Marcas que me gustan", [S.marcas.join(", "), t(S.otra)].filter(Boolean).join(", "));
+  add("Me gustaría que trajeran", S.quiere.join(", "));
+  add("Busco y no consigo", t(S.noConsigo));
+  add("Compro", S.donde.join(", "));
+  add("Gasto al mes", S.gasto);
+  add("Me haría volver", S.anima.join(", "));
+  add("Cumpleaños", t(S.cumple)); add("Barrio", t(S.barrio));
   L.push("", "✅ Acepto recibir novedades de Blushy por WhatsApp.");
-  window.open("https://api.whatsapp.com/send?phone=" + PHONE + "&text=" + encodeURIComponent(L.join("\n")), "_blank", "noopener");
+  return L.join("\n");
+}
+function armarEnlace() {
+  const u = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(mensaje());
+  $("send").href = u; $("resend").href = u;
+}
+$("acepto").addEventListener("change", () => { $("err").hidden = true; });
+$("send").addEventListener("click", e => {
+  const err = $("err");
+  const falla = m => { e.preventDefault(); err.textContent = m; err.hidden = false; };
+  if (!S.nombre.trim()) { falla("Escribe tu nombre para saber de quién son las respuestas."); $("nombre").focus(); return; }
+  if (!$("acepto").checked) { falla("Marca la casilla de arriba para poder enviarlo."); return; }
+  err.hidden = true; armarEnlace();
+  setTimeout(() => { $("flow").hidden = true; $("done").hidden = false; window.scrollTo(0, 0); $("h-done").focus({ preventScroll: true }); }, 400);
 });
 </script>
 </body>
