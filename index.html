@@ -164,13 +164,42 @@ button,input,textarea{font:inherit;color:inherit}
 .note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
 .clear{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s ease}.card:hover{transform:translateY(-2px)}}
+
+/* Caballeros: al entrar a la sección, la tienda cambia a gris, plateado y negro */
+.chip.men{color:#3A3D42;border-color:#B9BDC3;background:linear-gradient(180deg,#FAFAFB,#E4E6E9)}
+.chip.men[aria-pressed="true"]{background:linear-gradient(150deg,#3A3D42,#0F1012);border-color:#0F1012;color:#E4E6E9}
+html.men{--bg:#E6E7E9;--paper:#FFFFFF;--blush:#E1E3E6;--line:#CDD0D4;--rose:#6B7079;--wine:#17181B;--ink:#17181B;--muted:#60656E;--gold-a:#7E838B;--gold-b:#E4E6E9;--gold-c:#AEB3BA}
+html.men .hero{background:radial-gradient(120% 90% at 50% 0%,#3B3E43 0%,#1C1E21 55%,#0D0E10 100%);border-color:#2A2C30}
+html.men .hero p.k{color:#A7ACB4}
+html.men .hero h1{color:#F1F2F4}
+html.men .hero h1 em{color:#BFC4CB}
+html.men .spark{color:#C9CDD3}
+html.men .pill{background:#2A2C30;color:#F1F2F4;box-shadow:inset 0 0 0 1px #45484E}
+html.men .pill.g{background:transparent;color:#E4E6E9;border-color:#5A5E65}
+html.men .card{box-shadow:0 1px 0 var(--line),0 6px 18px rgba(0,0,0,.08)}
+html.men .ph{background:#F3F4F5}
+html.men .tag{background:linear-gradient(110deg,#5E636B,#9CA1A9 55%,#6E737B)}
+html.men .tag.out{background:#17181B}
+html.men .last{color:#3A3D42;border-color:#C9CCD1}
+html.men .cartbtn{background:linear-gradient(150deg,#3A3D42 0%,#111214 62%);color:#E4E6E9;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(228,230,233,.5)}
+html.men .chip.promo{color:#4A4E55;border-color:#C9CCD1}
+html.men .buy{background:linear-gradient(150deg,#3A3D42 0%,#111214 62%);box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(228,230,233,.45)}
+html.men .buy.soft{background:var(--blush);color:var(--wine);box-shadow:none}
+html.men .bar{background:linear-gradient(180deg,rgba(230,231,233,0),var(--bg) 35%)}
+html.men .bar button{box-shadow:0 10px 24px rgba(0,0,0,.3)}
+html.men .fin{border-color:#C9CCD1;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+html.men .how li span{color:#D9DBDF}
+.sec.men-sec{background:linear-gradient(160deg,#2B2D31,#0F1012);border-radius:26px;padding:16px 12px 14px}
+.sec.men-sec h2{color:#E9EBEE}
+.sec.men-sec h2 small{color:#A7ACB4}
+@media (prefers-reduced-motion:no-preference){html,body,.top,.card,.chip,.how,.pill,.add,.bar button,.hero h1,.hero p.k{transition:background-color .45s ease,color .45s ease,border-color .45s ease}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap gut">
     <div class="row">
-      <a class="brand" href="#inicio" aria-label="Blushy, inicio"><img src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="68" height="46"></a>
+      <a class="brand" href="#inicio" aria-label="Blushy, inicio"><img id="brandLogo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="68" height="46"></a>
       <div class="search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input id="q" type="search" placeholder="Buscar productos" aria-label="Buscar productos" autocomplete="off">
@@ -189,9 +218,9 @@ button,input,textarea{font:inherit;color:inherit}
     <svg class="spark" style="left:8%;top:13%" width="22" height="22" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
     <svg class="spark" style="right:9%;top:24%" width="16" height="16" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
     <svg class="spark" style="left:13%;top:40%" width="18" height="20" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
-    <img class="logo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="640" height="435">
-    <p class="k">Maquillaje original · Florencia, Caquetá</p>
-    <h1>Escoge tu maquillaje y <em>pídelo por WhatsApp</em></h1>
+    <img class="logo" id="heroLogo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="640" height="435">
+    <p class="k" id="heroK">Maquillaje original · Florencia, Caquetá</p>
+    <h1 id="heroH">Escoge tu maquillaje y <em>pídelo por WhatsApp</em></h1>
     <div class="pills">
       <span class="pill" id="promoPill">✨ <b id="pctTxt">−10%</b> en <span id="nPromo"></span> productos marcados</span>
       <span class="pill g">💗 Te respondemos con el total y la entrega</span>
@@ -250,7 +279,17 @@ button,input,textarea{font:inherit;color:inherit}
 <script>
 let PRODUCTS = [], byH = {}, UPDATED = "", PCT = 10, REF = {};
 const PHONE = "573227985943";
-const CATS = ["Combos","Llaveros","Rostro","Rubor e iluminador","Labios","Cejas","Ojos","Skincare","Fragancias","Accesorios"];
+const CATS = ["Combos","Llaveros","Caballeros","Rostro","Rubor e iluminador","Labios","Cejas","Ojos","Skincare","Fragancias","Accesorios"];
+const MEN = "Caballeros";
+// Al entrar a Caballeros: tienda en gris, plateado y negro, con el logo plateado
+function theme() {
+  const m = cat === MEN;
+  document.documentElement.classList.toggle("men", m);
+  document.getElementById("brandLogo").src = m ? "img/logo-acero.png" : "img/logo.png";
+  document.getElementById("heroLogo").src = m ? "img/logo-plata.png" : "img/logo.png";
+  document.getElementById("heroK").textContent = m ? "Lociones para caballero · Florencia, Caquetá" : "Maquillaje original · Florencia, Caquetá";
+  document.getElementById("heroH").innerHTML = m ? "Escoge tu loción y <em>pídela por WhatsApp</em>" : "Escoge tu maquillaje y <em>pídelo por WhatsApp</em>";
+}
 const fmt = n => "$ " + Math.round(n).toLocaleString("es-CO").replace(/,/g, ".");
 const price = p => p.o || p.p;
 const wa = text => "https://api.whatsapp.com/send?phone=" + PHONE + "&text=" + encodeURIComponent(text);
@@ -296,9 +335,9 @@ function chips() {
   const el = document.getElementById("chips"); el.textContent = "";
   for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), ...CATS.filter(c => PRODUCTS.some(p => p.c === c))]) {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "chip" + (c.startsWith("Promo") ? " promo" : "");
+    b.type = "button"; b.className = "chip" + (c.startsWith("Promo") ? " promo" : "") + (c === MEN ? " men" : "");
     b.textContent = c; b.setAttribute("aria-pressed", String(c === cat));
-    b.onclick = () => { cat = c; chips(); list(); window.scrollTo({ top: document.getElementById("list").offsetTop - 120, behavior: "smooth" }); };
+    b.onclick = () => { cat = c; theme(); chips(); list(); window.scrollTo({ top: document.getElementById("list").offsetTop - 120, behavior: "smooth" }); };
     el.appendChild(b);
   }
 }
@@ -353,7 +392,7 @@ function list() {
   let shown = 0;
   for (const [title, its] of groups) {
     if (!its.length) continue; shown += its.length;
-    const sec = document.createElement("section"); sec.className = "sec";
+    const sec = document.createElement("section"); sec.className = "sec" + (title === MEN ? " men-sec" : "");
     const h2 = document.createElement("h2"); h2.textContent = title;
     const sm = document.createElement("small"); sm.textContent = its.length + (its.length === 1 ? " producto" : " productos"); h2.appendChild(sm);
     const g = document.createElement("div"); g.className = "grid";
@@ -452,6 +491,7 @@ async function load() {
   document.getElementById("pctTxt").textContent = "−" + PCT + "%";
   document.getElementById("promoPill").hidden = !(PCT > 0 && nP > 0);
   if (UPDATED) document.getElementById("upd").textContent = UPDATED;
+  ["img/logo-plata.png", "img/logo-acero.png"].forEach(s => { const i = new Image(); i.src = s; });
   chips(); list(); summary();
 }
 load();
