@@ -165,34 +165,79 @@ button,input,textarea{font:inherit;color:inherit}
 .clear{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s ease}.card:hover{transform:translateY(-2px)}}
 
-/* Caballeros: al entrar a la sección, la tienda cambia a gris, plateado y negro */
-.chip.men{color:#3A3D42;border-color:#B9BDC3;background:linear-gradient(180deg,#FAFAFB,#E4E6E9)}
-.chip.men[aria-pressed="true"]{background:linear-gradient(150deg,#3A3D42,#0F1012);border-color:#0F1012;color:#E4E6E9}
-html.men{--bg:#E6E7E9;--paper:#FFFFFF;--blush:#E1E3E6;--line:#CDD0D4;--rose:#6B7079;--wine:#17181B;--ink:#17181B;--muted:#60656E;--gold-a:#7E838B;--gold-b:#E4E6E9;--gold-c:#AEB3BA}
-html.men .hero{background:radial-gradient(120% 90% at 50% 0%,#3B3E43 0%,#1C1E21 55%,#0D0E10 100%);border-color:#2A2C30}
+/* Caballeros: al entrar a la sección, la tienda pasa a negro, grafito y plata */
+.chip.men{color:#E4E6E9;border-color:#0F1012;background:linear-gradient(150deg,#3A3D42,#0F1012)}
+.chip.men[aria-pressed="true"]{background:linear-gradient(180deg,#F4F5F7,#AEB3BA);border-color:#C9CDD3;color:#111214}
+html.men{--bg:#0E0F11;--paper:#17181B;--blush:#26282C;--line:#2C2E33;--rose:#C9CDD3;--wine:#E9EBEE;--ink:#E9EBEE;--muted:#9AA0A8;--gold-a:#7E838B;--gold-b:#D9DCE0;--gold-c:#AEB3BA;--silver:linear-gradient(180deg,#F4F5F7 0%,#C9CDD3 45%,#9CA1A9 100%);color-scheme:dark}
+html.men body{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 13px)}
+/* líneas plateadas a los lados, como un traje a rayas */
+html.men body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:
+  linear-gradient(180deg,transparent 4%,rgba(201,205,211,.6) 22%,rgba(201,205,211,.6) 78%,transparent 96%) left 6px top 0/1px 100% no-repeat,
+  linear-gradient(180deg,transparent 12%,rgba(201,205,211,.3) 30%,rgba(201,205,211,.3) 70%,transparent 88%) left 10px top 0/1px 100% no-repeat,
+  linear-gradient(180deg,transparent 4%,rgba(201,205,211,.6) 22%,rgba(201,205,211,.6) 78%,transparent 96%) right 6px top 0/1px 100% no-repeat,
+  linear-gradient(180deg,transparent 12%,rgba(201,205,211,.3) 30%,rgba(201,205,211,.3) 70%,transparent 88%) right 10px top 0/1px 100% no-repeat}
+@media (min-width:1140px){html.men body::after{background-position:left calc(50% - 556px) top 0,left calc(50% - 552px) top 0,right calc(50% - 556px) top 0,right calc(50% - 552px) top 0}}
+html.men .top{background:rgba(14,15,17,.92);border-bottom-color:#2A2C30}
+html.men .search input{background:#1A1B1E;border-color:#2C2E33;color:#E9EBEE}
+html.men .search input::placeholder{color:#7D828A}
+html.men .search input:focus{background:#1F2023;border-color:#9CA1A9}
+html.men .chip{background:#17181B;border-color:#2C2E33;color:#A9AEB6}
+html.men .chip[aria-pressed="true"]{background:var(--silver);border-color:#C9CDD3;color:#111214}
+html.men .chip.promo{color:#C9CDD3;border-color:#3A3D42}
+html.men .cartbtn{background:var(--silver);color:#111214;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.6)}
+html.men .cartbtn .n{background:#111214;color:#F4F5F7;border-color:#C9CDD3}
+/* portada: metal cepillado con marco fino y un brillo que pasa por el logo */
+html.men .hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 0%,#36393E 0%,#17181B 58%,#0A0B0C 100%);border-color:#2C2E33}
+html.men .hero::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,205,211,.32);border-radius:19px;pointer-events:none}
 html.men .hero p.k{color:#A7ACB4}
 html.men .hero h1{color:#F1F2F4}
-html.men .hero h1 em{color:#BFC4CB}
+html.men .hero h1 em{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 html.men .spark{color:#C9CDD3}
-html.men .pill{background:#2A2C30;color:#F1F2F4;box-shadow:inset 0 0 0 1px #45484E}
-html.men .pill.g{background:transparent;color:#E4E6E9;border-color:#5A5E65}
-html.men .card{box-shadow:0 1px 0 var(--line),0 6px 18px rgba(0,0,0,.08)}
+html.men .pill{background:rgba(255,255,255,.04);color:#E9EBEE;box-shadow:inset 0 0 0 1px #4A4D53}
+html.men .pill b{color:#F4F5F7}
+html.men .pill.g{background:transparent;color:#C9CDD3;border-color:#3A3D42}
+@keyframes sheen{to{transform:translateX(120%)}}
+@media (prefers-reduced-motion:no-preference){html.men .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);transform:translateX(-120%);animation:sheen 1.8s ease-out .25s 1 forwards}}
+/* títulos plateados con una línea que se desvanece */
+html.men .sec h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.men .sec h2 small{-webkit-text-fill-color:#8D939B}
+html.men .sec h2::after{content:"";flex:1;height:1px;align-self:center;background:linear-gradient(90deg,rgba(201,205,211,.45),transparent)}
+html.men .sec.men-sec{background:none;padding:0;border-radius:0}
+/* tarjetas grafito con filo plateado */
+html.men .card{background:#17181B;box-shadow:inset 0 0 0 1px #2C2E33,0 10px 24px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:no-preference){html.men .card:hover{box-shadow:inset 0 0 0 1px #9CA1A9,0 10px 24px rgba(0,0,0,.4)}}
 html.men .ph{background:#F3F4F5}
-html.men .tag{background:linear-gradient(110deg,#5E636B,#9CA1A9 55%,#6E737B)}
-html.men .tag.out{background:#17181B}
-html.men .last{color:#3A3D42;border-color:#C9CCD1}
-html.men .cartbtn{background:linear-gradient(150deg,#3A3D42 0%,#111214 62%);color:#E4E6E9;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(228,230,233,.5)}
-html.men .chip.promo{color:#4A4E55;border-color:#C9CCD1}
-html.men .buy{background:linear-gradient(150deg,#3A3D42 0%,#111214 62%);box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(228,230,233,.45)}
-html.men .buy.soft{background:var(--blush);color:var(--wine);box-shadow:none}
-html.men .bar{background:linear-gradient(180deg,rgba(230,231,233,0),var(--bg) 35%)}
-html.men .bar button{box-shadow:0 10px 24px rgba(0,0,0,.3)}
-html.men .fin{border-color:#C9CCD1;box-shadow:0 6px 18px rgba(0,0,0,.06)}
-html.men .how li span{color:#D9DBDF}
+html.men .card h3{color:#F1F2F4}
+html.men .pr b{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.men .tag{background:var(--silver);color:#111214}
+html.men .tag.out{background:#0E0F11;color:#C9CDD3;box-shadow:inset 0 0 0 1px #4A4D53}
+html.men .last{background:rgba(14,15,17,.85);color:#D9DCE0;border-color:#4A4D53}
+html.men .add{background:var(--silver);color:#111214;letter-spacing:.02em}
+html.men .ask{background:#222428;color:#C9CDD3}
+html.men .step{border-color:#9CA1A9}
+html.men .step button{background:transparent;color:#E9EBEE}
+html.men .step span{color:#F1F2F4}
+/* cómo pedir, total y barra */
+html.men .how{background:#17181B;box-shadow:inset 0 0 0 1px #2C2E33}
+html.men .how h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.men .how li i{background:var(--silver);color:#111214}
+html.men .how li span{color:#B9BEC5}
+html.men .fin{background:#17181B;border-color:#2C2E33;box-shadow:none}
+html.men .buy{background:var(--silver);color:#111214;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html.men .buy svg{color:#111214}
+html.men .buy.soft{background:#222428;color:#E9EBEE}
+html.men .fin .sv,html.men .save{color:#C9CDD3}
+html.men .bar{background:linear-gradient(180deg,rgba(14,15,17,0),#0E0F11 35%)}
+html.men .bar button{background:var(--silver);color:#111214;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+html.men .bar button b,html.men .bar .bl svg{color:#111214}
+html.men .x{background:#222428;border-color:#2C2E33;color:#E9EBEE}
+html.men .field input,html.men .field textarea{background:#1A1B1E;border-color:#2C2E33;color:#E9EBEE}
+html.men .veil{background:rgba(0,0,0,.6)}
+/* en «Todos», la sección Caballeros sale como una franja negra */
 .sec.men-sec{background:linear-gradient(160deg,#2B2D31,#0F1012);border-radius:26px;padding:16px 12px 14px}
 .sec.men-sec h2{color:#E9EBEE}
 .sec.men-sec h2 small{color:#A7ACB4}
-@media (prefers-reduced-motion:no-preference){html,body,.top,.card,.chip,.how,.pill,.add,.bar button,.hero h1,.hero p.k{transition:background-color .45s ease,color .45s ease,border-color .45s ease}}
+@media (prefers-reduced-motion:no-preference){html,body,.top,.card,.chip,.how,.fin,.pill,.add,.bar button,.hero p.k{transition:background-color .45s ease,color .45s ease,border-color .45s ease}}
 </style>
 </head>
 <body>
@@ -285,7 +330,7 @@ const MEN = "Caballeros";
 function theme() {
   const m = cat === MEN;
   document.documentElement.classList.toggle("men", m);
-  document.getElementById("brandLogo").src = m ? "img/logo-acero.png" : "img/logo.png";
+  document.getElementById("brandLogo").src = m ? "img/logo-plata.png" : "img/logo.png";
   document.getElementById("heroLogo").src = m ? "img/logo-plata.png" : "img/logo.png";
   document.getElementById("heroK").textContent = m ? "Lociones para caballero · Florencia, Caquetá" : "Maquillaje original · Florencia, Caquetá";
   document.getElementById("heroH").innerHTML = m ? "Escoge tu loción y <em>pídela por WhatsApp</em>" : "Escoge tu maquillaje y <em>pídelo por WhatsApp</em>";
