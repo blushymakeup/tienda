@@ -634,7 +634,11 @@ async function load() {
   document.getElementById("promoPill").hidden = !(PCT > 0 && nP > 0);
   if (UPDATED) document.getElementById("upd").textContent = UPDATED;
   ["img/logo-men.png", "img/caballeros-banner.jpg", "img/blushy-men.jpg"].forEach(s => { const i = new Image(); i.src = s; });
+  const want = norm(decodeURIComponent(location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "")).replace(/[^a-z]/g, "");
+  const hit = want && CATS.find(c => norm(c).replace(/[^a-z]/g, "") === want);
+  if (hit) { cat = hit; theme(); }
   chips(); list(); summary();
+  if (hit) { const ch = [...document.querySelectorAll(".chip")].find(b => b.textContent.trim().startsWith(hit)); if (ch) ch.scrollIntoView({ inline: "center", block: "nearest" }); }
 }
 load();
 </script>
