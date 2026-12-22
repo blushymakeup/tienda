@@ -404,6 +404,8 @@ const SV = d => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" str
 const NOTA_IC = { "Importados": SV('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/>'), "Árabes": SV('<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z"/>'), "Frescos": SV('<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/>'), "Amaderados": SV('<path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/>'), "Dulces": SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>') };
 const CART_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.9h2c.6 0 1.1.4 1.2 1L6 7"></path><path d="M6 7h13.4c.8 0 1.4.8 1.2 1.6l-1.3 5.3c-.2.9-1 1.5-1.9 1.5H9.3c-.9 0-1.7-.7-1.9-1.6L6 7Z"></path><circle cx="9.7" cy="19.1" r="1.35"></circle><circle cx="17.1" cy="19.1" r="1.35"></circle></svg>';
 let nota = "";
+// Perfumes unisex (dice "unisex" en la descripción): salen en Fragancias y en Caballeros
+const inCat = (p, c) => p.c === c || (/unisex/i.test(p.d) && (c === MEN || c === "Fragancias") && (p.c === MEN || p.c === "Fragancias"));
 function notes() {
   const el = document.getElementById("notes"); el.textContent = "";
   if (cat !== MEN) return;
@@ -469,7 +471,7 @@ const refOf = p => { const r = REF[p.h]; return (!p.o && r > p.p) ? r : 0; };
 
 function chips() {
   const el = document.getElementById("chips"); el.textContent = "";
-  for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), ...CATS.filter(c => PRODUCTS.some(p => p.c === c))]) {
+  for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), ...CATS.filter(c => PRODUCTS.some(p => inCat(p, c)))]) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip" + (c.startsWith("Promo") ? " promo" : "") + (c === MEN ? " men" : "");
     b.textContent = c; b.setAttribute("aria-pressed", String(c === cat));
@@ -524,7 +526,7 @@ function list() {
   const nq = norm(q.trim());
   let items = PRODUCTS.filter(p => !nq || norm(p.n + " " + p.d + " " + p.c).includes(nq));
   if (cat.startsWith("Promo")) items = items.filter(p => p.o);
-  else if (cat !== "Todos") items = items.filter(p => p.c === cat);
+  else if (cat !== "Todos") items = items.filter(p => inCat(p, cat));
   if (cat === MEN && nota) items = items.filter(p => NOTAS[nota].test(norm(p.n + " " + p.d)));
   const groups = (cat === "Todos" || cat.startsWith("Promo")) && !nq ? CATS.map(c => [c, items.filter(p => p.c === c)]) : [[nq ? "Resultados" : cat, items]];
   let shown = 0;
