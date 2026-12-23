@@ -790,7 +790,12 @@ function openPd(h, swap) {
 }
 function closePd() {
   if (!curP) return;
-  if (pdPushed > 0) { pdPushed--; hidePd(); try { history.back(); } catch (e) {} return; }
+  if (pdPushed > 0) {
+    pdPushed--; hidePd(); try { history.back(); } catch (e) {}
+    // si el navegador no retrocedió (algunos visores no guardan historial), se limpia el enlace a mano
+    setTimeout(() => { if (!curP && pdHash()) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }, 400);
+    return;
+  }
   try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   hidePd();
 }
