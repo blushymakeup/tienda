@@ -22,20 +22,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600&family=Saira:ital,wdth,wght@0,125,600;1,125,700&display=swap">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: tienda móvil primero — cabecera fija con categorías, cuadrícula de productos, carrito que sube desde abajo y sale por WhatsApp */
-:root{
+:root,.blu{
   --bg:#FBEEF2; --paper:#FFFFFF; --blush:#F7D7E0; --line:#F0CAD5;
   --rose:#C66884; --wine:#5A1838; --ink:#3B1327; --muted:#8B5B6F;
   --gold-a:#A5606A; --gold-b:#F2CDBF; --gold-c:#C7877F;
+  --field:#fff; --ph:#FFF7F9; --fill:#5A1838; --fill-line:#5A1838; --on:#fff; --step:#5A1838; --glass:rgba(255,255,255,.92); --edge:#EFC0CD; --dots:#E3AFC0;
+  --tag:linear-gradient(110deg,#A5606A,#C7877F 55%,#B9767A); --tag-on:#fff; --out:#5A1838; --out-on:#fff;
+  --sh:0 1px 0 #F0CAD5,0 6px 18px rgba(90,24,56,.06); --sh2:0 1px 0 #F0CAD5,0 10px 26px rgba(90,24,56,.08);
   --display:"Playfair Display",Georgia,"Times New Roman",serif;
   --body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{background:var(--bg)}
+html{background:var(--bg)}
+body{background:none}
 body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -50,13 +54,13 @@ button,input,textarea{font:inherit;color:inherit}
 .top .brand img{height:46px;width:auto;display:block}
 .search{flex:1;min-width:0;position:relative}
 .search input{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 14px 10px 38px;font-size:14px;outline:none}
-.search input:focus{border-color:var(--rose);background:#fff}
+.search input:focus{border-color:var(--rose);background:var(--field)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .cartbtn{position:relative;flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(150deg,#7A2A50 0%,var(--wine) 62%);color:var(--gold-b);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(90,24,56,.28),inset 0 0 0 1.5px rgba(242,205,191,.6)}
 .cartbtn .n{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--rose);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;border:2px solid #fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--field);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
 .chip.promo{color:var(--rose);border-color:#EBB3C3}
 .chip.promo[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
@@ -81,13 +85,12 @@ button,input,textarea{font:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{background:var(--paper);border-radius:20px;padding:8px 8px 10px;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(90,24,56,.06)}
-.ph{position:relative;border-radius:14px;overflow:hidden;background:#FFF7F9;aspect-ratio:1/1;max-width:100%}
+.card{background:var(--paper);border-radius:20px;padding:8px 8px 10px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--sh)}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:var(--ph);aspect-ratio:1/1;max-width:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:7px;top:7px;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;color:#fff;
-  background:linear-gradient(110deg,var(--gold-a),var(--gold-c) 55%,#B9767A)}
-.tag.out{background:var(--wine)}
-.last{position:absolute;right:7px;bottom:7px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;background:rgba(255,255,255,.92);color:var(--rose);border:1px solid #EFC0CD}
+.tag{position:absolute;left:7px;top:7px;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--tag-on);background:var(--tag)}
+.tag.out{background:var(--out);color:var(--out-on)}
+.last{position:absolute;right:7px;bottom:7px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;background:var(--glass);color:var(--rose);border:1px solid var(--edge)}
 .card.agot .ph img{filter:grayscale(.8);opacity:.55}
 .card h3{font-size:14px;font-weight:600;line-height:1.25;margin:9px 4px 0;color:var(--ink)}
 .card p{font-size:12px;color:var(--muted);margin:3px 4px 0;line-height:1.3}
@@ -97,11 +100,11 @@ button,input,textarea{font:inherit;color:inherit}
 .pr small{flex-basis:100%;font-size:10.5px;line-height:1.2;color:var(--muted)}
 .act{margin:9px 2px 0}
 .add,.ask{width:100%;border:0;border-radius:12px;padding:10px 8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
-.add{background:var(--wine);color:#fff}
+.add{background:var(--fill);color:var(--on)}
 .add:active{transform:translateY(1px)}
 .ask{background:var(--blush);color:var(--wine)}
-.step{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--wine);border-radius:12px;overflow:hidden}
-.step button{width:42px;height:40px;border:0;background:#fff;color:var(--wine);font-size:20px;font-weight:500;cursor:pointer}
+.step{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--step);border-radius:12px;overflow:hidden}
+.step button{width:42px;height:40px;border:0;background:var(--field);color:var(--wine);font-size:20px;font-weight:500;cursor:pointer}
 .step button:disabled{opacity:.3;cursor:default}
 .step span{font-weight:600;font-size:15px;color:var(--wine)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
@@ -144,7 +147,7 @@ button,input,textarea{font:inherit;color:inherit}
 .sheet{width:100%;max-width:560px;max-height:88%;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sheet h2{margin:0;font-family:var(--display);font-weight:700;font-size:23px;color:var(--wine)}
-.x{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--wine)}
+.x{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--field);font-size:20px;line-height:1;cursor:pointer;color:var(--wine)}
 .lines{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
 .line img{width:52px;height:52px;border-radius:10px;object-fit:cover}
@@ -158,150 +161,12 @@ button,input,textarea{font:inherit;color:inherit}
 .save{font-size:12.5px;color:var(--rose);text-align:right;margin-top:2px}
 .field{display:grid;gap:5px;margin-top:12px}
 .field label{font-size:13px;font-weight:500;color:var(--ink)}
-.field input,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none;background:#fff;resize:vertical}
+.field input,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none;background:var(--field);resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--rose)}
 .send{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:15px;background:#1F8F55;color:#fff;font-weight:600;font-size:16px;text-decoration:none}
 .note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
 .clear{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s ease}.card:hover{transform:translateY(-2px)}}
-
-/* Caballeros: al entrar a la sección, la tienda pasa a negro, grafito y plata */
-.chip.men{color:#E4E6E9;border-color:#0F1012;background:linear-gradient(150deg,#3A3D42,#0F1012)}
-.chip.men[aria-pressed="true"]{background:linear-gradient(180deg,#F4F5F7,#AEB3BA);border-color:#C9CDD3;color:#111214}
-html.men{--bg:#0E0F11;--paper:#17181B;--blush:#26282C;--line:#2C2E33;--rose:#C9CDD3;--wine:#E9EBEE;--ink:#E9EBEE;--muted:#9AA0A8;--gold-a:#7E838B;--gold-b:#D9DCE0;--gold-c:#AEB3BA;--silver:linear-gradient(180deg,#F4F5F7 0%,#C9CDD3 45%,#9CA1A9 100%);color-scheme:dark}
-html.men body{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 13px)}
-/* líneas plateadas a los lados, como un traje a rayas */
-html.men body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:
-  linear-gradient(180deg,transparent 4%,rgba(201,205,211,.6) 22%,rgba(201,205,211,.6) 78%,transparent 96%) left 6px top 0/1px 100% no-repeat,
-  linear-gradient(180deg,transparent 12%,rgba(201,205,211,.3) 30%,rgba(201,205,211,.3) 70%,transparent 88%) left 10px top 0/1px 100% no-repeat,
-  linear-gradient(180deg,transparent 4%,rgba(201,205,211,.6) 22%,rgba(201,205,211,.6) 78%,transparent 96%) right 6px top 0/1px 100% no-repeat,
-  linear-gradient(180deg,transparent 12%,rgba(201,205,211,.3) 30%,rgba(201,205,211,.3) 70%,transparent 88%) right 10px top 0/1px 100% no-repeat}
-@media (min-width:1140px){html.men body::after{background-position:left calc(50% - 556px) top 0,left calc(50% - 552px) top 0,right calc(50% - 556px) top 0,right calc(50% - 552px) top 0}}
-html.men .top{background:rgba(14,15,17,.92);border-bottom-color:#2A2C30}
-html.men .search input{background:#1A1B1E;border-color:#2C2E33;color:#E9EBEE}
-html.men .search input::placeholder{color:#7D828A}
-html.men .search input:focus{background:#1F2023;border-color:#9CA1A9}
-html.men .chip{background:#17181B;border-color:#2C2E33;color:#A9AEB6}
-html.men .chip[aria-pressed="true"]{background:var(--silver);border-color:#C9CDD3;color:#111214}
-html.men .chip.promo{color:#C9CDD3;border-color:#3A3D42}
-html.men .cartbtn{background:var(--silver);color:#111214;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.6)}
-html.men .cartbtn .n{background:#111214;color:#F4F5F7;border-color:#C9CDD3}
-/* portada: metal cepillado con marco fino y un brillo que pasa por el logo */
-html.men .hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 0%,#36393E 0%,#17181B 58%,#0A0B0C 100%);border-color:#2C2E33}
-html.men .hero::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,205,211,.32);border-radius:19px;pointer-events:none}
-html.men .hero p.k{color:#A7ACB4}
-html.men .hero h1{color:#F1F2F4}
-html.men .hero h1 em{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html.men .spark{color:#C9CDD3}
-html.men .pill{background:rgba(255,255,255,.04);color:#E9EBEE;box-shadow:inset 0 0 0 1px #4A4D53}
-html.men .pill b{color:#F4F5F7}
-html.men .pill.g{background:transparent;color:#C9CDD3;border-color:#3A3D42}
-@keyframes sheen{to{transform:translateX(120%)}}
-@media (prefers-reduced-motion:no-preference){html.men .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);transform:translateX(-120%);animation:sheen 1.8s ease-out .25s 1 forwards}}
-/* títulos plateados con una línea que se desvanece */
-html.men .sec h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html.men .sec h2 small{-webkit-text-fill-color:#8D939B}
-html.men .sec h2::after{content:"";flex:1;height:1px;align-self:center;background:linear-gradient(90deg,rgba(201,205,211,.45),transparent)}
-html.men .sec.men-sec{background:none;padding:0;border-radius:0}
-/* tarjetas grafito con filo plateado */
-html.men .card{background:#17181B;box-shadow:inset 0 0 0 1px #2C2E33,0 10px 24px rgba(0,0,0,.35)}
-@media (prefers-reduced-motion:no-preference){html.men .card:hover{box-shadow:inset 0 0 0 1px #9CA1A9,0 10px 24px rgba(0,0,0,.4)}}
-html.men .ph{background:#F3F4F5}
-html.men .card h3{color:#F1F2F4}
-html.men .pr b{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html.men .tag{background:var(--silver);color:#111214}
-html.men .tag.out{background:#0E0F11;color:#C9CDD3;box-shadow:inset 0 0 0 1px #4A4D53}
-html.men .last{background:rgba(14,15,17,.85);color:#D9DCE0;border-color:#4A4D53}
-html.men .add{background:var(--silver);color:#111214;letter-spacing:.02em}
-html.men .ask{background:#222428;color:#C9CDD3}
-html.men .step{border-color:#9CA1A9}
-html.men .step button{background:transparent;color:#E9EBEE}
-html.men .step span{color:#F1F2F4}
-/* cómo pedir, total y barra */
-html.men .how{background:#17181B;box-shadow:inset 0 0 0 1px #2C2E33}
-html.men .how h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html.men .how li i{background:var(--silver);color:#111214}
-html.men .how li span{color:#B9BEC5}
-html.men .fin{background:#17181B;border-color:#2C2E33;box-shadow:none}
-html.men .buy{background:var(--silver);color:#111214;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-html.men .buy svg{color:#111214}
-html.men .buy.soft{background:#222428;color:#E9EBEE}
-html.men .fin .sv,html.men .save{color:#C9CDD3}
-html.men .bar{background:linear-gradient(180deg,rgba(14,15,17,0),#0E0F11 35%)}
-html.men .bar button{background:var(--silver);color:#111214;box-shadow:0 10px 24px rgba(0,0,0,.5)}
-html.men .bar button b,html.men .bar .bl svg{color:#111214}
-html.men .x{background:#222428;border-color:#2C2E33;color:#E9EBEE}
-html.men .field input,html.men .field textarea{background:#1A1B1E;border-color:#2C2E33;color:#E9EBEE}
-html.men .veil{background:rgba(0,0,0,.6)}
-/* en «Todos», la sección Caballeros sale como una franja negra */
-.sec.men-sec{background:linear-gradient(160deg,#2B2D31,#0F1012);border-radius:26px;padding:16px 12px 14px}
-.sec.men-sec h2{color:#E9EBEE}
-.sec.men-sec h2 small{color:#A7ACB4}
-@media (prefers-reduced-motion:no-preference){html,body,.top,.card,.chip,.how,.fin,.pill,.add,.bar button,.hero p.k{transition:background-color .45s ease,color .45s ease,border-color .45s ease}}
-/* Caballeros v3: portada con banner, franja de confianza, tarjetas horizontales */
-.menban,.trust,.sl{display:none}
-html.men .hero{padding:0;border:0;border-radius:0;background:#000;margin-top:0;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
-html.men .hero::after{content:none}
-html.men .hero > :not(.menban){display:none}
-html.men .menban{display:block;width:100%;height:auto}
-html.men .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding:12px 6px;background:linear-gradient(180deg,#191A1D,#0E0F11);border-top:1px solid #2C2E33;border-bottom:1px solid #2C2E33}
-html.men .trust div{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 6px;font-size:11.5px;line-height:1.25;color:#C9CDD3;min-width:0}
-html.men .trust div + div{border-left:1px solid #3A3D42}
-html.men .trust svg{flex:0 0 auto;color:#D9DCE0}
-@media (min-width:640px){html.men .hero,html.men .trust{margin-left:0;margin-right:0}html.men .hero{border-radius:22px;margin-top:16px;overflow:hidden}html.men .trust{border:1px solid #2C2E33;border-radius:16px;margin-top:10px}html.men .trust div{font-size:13px}}
-/* título de la sección: Caballeros / ——— 1 PRODUCTO */
-html.men .sec h2{align-items:center;font-size:30px}
-html.men .sl{display:inline-block;order:1;width:3px;height:24px;margin:0 2px 0 4px;border-radius:2px;background:var(--silver);transform:skewX(-28deg)}
-html.men .sec h2::after{order:2;margin:0 4px}
-html.men .sec h2 small{order:3;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px}
-/* tarjetas: foto a la izquierda, datos a la derecha */
-html.men .sec.men-sec .grid{grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:900px){html.men .sec.men-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html.men .sec.men-sec .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:14px;padding:12px;border-radius:26px;background:radial-gradient(130% 110% at 0% 0%,#2B2D31 0%,#141518 55%,#0D0E10 100%);box-shadow:inset 0 0 0 1px rgba(201,205,211,.38),0 14px 30px rgba(0,0,0,.45)}
-html.men .sec.men-sec .ph{grid-column:1;grid-row:1 / -1;aspect-ratio:auto;min-height:250px;height:100%;border-radius:18px;background:#0B0C0D}
-html.men .sec.men-sec h3{grid-column:2;margin:8px 2px 0;padding-bottom:12px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.15;background:linear-gradient(#C9CDD3,#C9CDD3) left bottom / 44px 1.5px no-repeat}
-html.men .sec.men-sec p{grid-column:2;margin:12px 2px 0;font-size:12.5px;line-height:1.4;color:#B9BEC5}
-html.men .sec.men-sec .pr{grid-column:2;margin:0 2px;padding-top:12px}
-html.men .sec.men-sec .pr b{font-size:25px}
-html.men .sec.men-sec .act{grid-column:2;margin:12px 0 4px}
-html.men .sec.men-sec .add,html.men .sec.men-sec .ask{background:rgba(255,255,255,.02);border:1px solid rgba(201,205,211,.75);color:#E9EBEE;border-radius:12px;padding:12px 10px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;text-align:center}
-html.men .sec.men-sec .add::after,html.men .sec.men-sec .ask::after{content:"\203A";font-size:20px;line-height:1;letter-spacing:0;margin-left:6px}
-html.men .tag,html.men .tag.out{left:10px;top:10px;border-radius:3px;padding:4px 12px;transform:skewX(-14deg);background:var(--silver);color:#111214;box-shadow:0 2px 8px rgba(0,0,0,.35);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-/* cómo pedir: se abre y se cierra */
-html.men .how h2{display:flex;align-items:center;justify-content:space-between;margin:0;cursor:pointer}
-html.men .how h2::after{content:"\203A";font-family:var(--body);font-style:normal;font-size:30px;line-height:1;-webkit-text-fill-color:#C9CDD3;transition:transform .25s ease}
-html.men .how:not(.open) ol{display:none}
-html.men .how.open h2{margin-bottom:14px}
-html.men .how.open h2::after{transform:rotate(90deg)}
-html.men .card.agot .ph img{filter:none;opacity:.85}
-/* Caballeros v4: banner con modelo, filtros por tipo de perfume, tarjetas en dos columnas y franja Blushy Men */
-.notes,.menfoot{display:none}
-html.men .hero{margin:14px 0 0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(201,205,211,.3)}
-html.men .menban{border-radius:20px}
-html.men .trust{display:none}
-html.men .notes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding:1px 0 2px}
-html.men .notes::-webkit-scrollbar{display:none}
-html.men .nota{flex:1 0 80px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;background:#141518;border:1px solid #34363B;color:#D9DCE0;font-size:12px;line-height:1.2;text-align:center;cursor:pointer}
-html.men .nota svg{color:#E9EBEE}
-html.men .nota[aria-pressed="true"]{background:var(--silver);color:#111214;border-color:#C9CDD3}
-html.men .nota[aria-pressed="true"] svg{color:#111214}
-html.men .sec.men-sec{margin-top:16px}
-html.men .sec.men-sec h2{display:none}
-html.men .sec.men-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:640px){html.men .sec.men-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media (min-width:900px){html.men .sec.men-sec .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-html.men .sec.men-sec .card{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#141518,#0D0E10);box-shadow:inset 0 0 0 1px rgba(201,205,211,.35),0 12px 26px rgba(0,0,0,.45)}
-html.men .sec.men-sec .ph{aspect-ratio:1/1.05;min-height:0;height:auto;border-radius:0}
-html.men .sec.men-sec h3{margin:12px 12px 0;padding:0;background:none;font-family:var(--body);font-weight:600;font-size:15px;line-height:1.25}
-html.men .sec.men-sec p{margin:4px 12px 0;font-size:12.5px;line-height:1.35;color:#AEB3BA;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-html.men .sec.men-sec .pr{margin:auto 12px 0;padding-top:10px}
-html.men .sec.men-sec .pr b{font-size:23px}
-html.men .sec.men-sec .act{margin:10px 10px 12px}
-html.men .sec.men-sec .add,html.men .sec.men-sec .ask{gap:8px;border-radius:14px;padding:10px 8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
-html.men .sec.men-sec .add::after,html.men .sec.men-sec .ask::after{content:none}
-html.men .menfoot{display:block;width:100%;height:auto;margin-top:22px;border-radius:18px}
-html.men .sec.men-sec .add{white-space:nowrap;font-size:12.5px;gap:6px;padding:10px 6px}
-html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 
 /* Vista de producto: al tocar una tarjeta se abre la ficha con foto grande, descripción completa, detalles y variantes */
 .ph,.card h3,.card>p{cursor:pointer}
@@ -313,15 +178,15 @@ html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 .pd-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:9px 12px 9px 0;font-size:15px;font-weight:500;color:var(--wine);cursor:pointer;border-radius:999px}
 .pd-tools{display:flex;gap:8px}
 .pd-ic{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--wine);display:grid;place-items:center;cursor:pointer;padding:0}
-.pd-ic .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:var(--rose);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid var(--paper)}
+.pd-ic .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:var(--rose);color:var(--on);font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid var(--paper)}
 .pd-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:26px}
 .pd-main{padding-top:14px}
-.pd-photo{position:relative;display:block;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:#FFF7F9;aspect-ratio:1/1;cursor:zoom-in;box-shadow:0 1px 0 var(--line),0 10px 26px rgba(90,24,56,.08)}
+.pd-photo{position:relative;display:block;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--ph);aspect-ratio:1/1;cursor:zoom-in;box-shadow:var(--sh2)}
 .pd-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .pd-photo .tag{left:12px;top:12px;font-size:13px;padding:4px 12px}
-.pd-zoom{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.93);color:var(--wine);display:grid;place-items:center;border:1px solid #EFC0CD}
+.pd-zoom{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--glass);color:var(--wine);display:grid;place-items:center;border:1px solid var(--edge)}
 .pd-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-.pd-thumbs button{flex:0 0 auto;width:62px;height:62px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#FFF7F9;cursor:pointer}
+.pd-thumbs button{flex:0 0 auto;width:62px;height:62px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--ph);cursor:pointer}
 .pd-thumbs button[aria-pressed="true"]{border-color:var(--wine)}
 .pd-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pd-info{padding-top:16px}
@@ -339,9 +204,9 @@ html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 .pd-var p{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--ink)}
 .pd-var div{display:flex;flex-wrap:wrap;gap:8px}
 .pd-v{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;min-width:48px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
-.pd-v[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.pd-v[aria-pressed="true"]{background:var(--fill);border-color:var(--fill-line);color:var(--on)}
 .pd-v.off{color:var(--muted);text-decoration:line-through;background:transparent}
-.pd-v.off[aria-pressed="true"]{background:var(--muted);border-color:var(--muted);color:#fff}
+.pd-v.off[aria-pressed="true"]{background:var(--muted);border-color:var(--muted);color:var(--on)}
 .pd-desc{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink);max-width:62ch}
 .pd-desc p{margin:0}
 .pd-desc ul{margin:6px 0 8px;padding-left:20px}
@@ -352,12 +217,12 @@ html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 .pd-specs div{display:flex;align-items:baseline;gap:8px;padding:8px 0}
 .pd-specs dt{flex:0 0 auto;font-size:14px;color:var(--muted)}
 .pd-specs dd{flex:1;min-width:0;margin:0;display:flex;align-items:baseline;gap:8px;text-align:right;font-size:14px;font-weight:500;color:var(--ink)}
-.pd-specs dd::before{content:"";flex:1 1 16px;min-width:16px;border-bottom:2px dotted #E3AFC0}
+.pd-specs dd::before{content:"";flex:1 1 16px;min-width:16px;border-bottom:2px dotted var(--dots)}
 .pd-ask{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:6px 0;font-size:14.5px;font-weight:500;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .pd-rail{display:flex;gap:10px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 8px;scrollbar-width:none}
 .pd-rail::-webkit-scrollbar,.pd-thumbs::-webkit-scrollbar{display:none}
-.pd-mini{flex:0 0 136px;border:0;padding:6px 6px 10px;border-radius:16px;background:var(--paper);text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(90,24,56,.06)}
-.pd-mini img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:11px;display:block;background:#FFF7F9}
+.pd-mini{flex:0 0 136px;border:0;padding:6px 6px 10px;border-radius:16px;background:var(--paper);text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.pd-mini img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:11px;display:block;background:var(--ph)}
 .pd-mini span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 3px 0;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink)}
 .pd-mini b{display:block;margin:4px 3px 0;font-family:var(--display);font-size:15.5px;color:var(--wine)}
 .pd-buy{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
@@ -365,7 +230,7 @@ html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 .pd-buy .add,.pd-buy .ask{padding:14px 12px;font-size:15.5px;border-radius:16px}
 .pd-buy .step{flex:0 0 136px;border-radius:16px}
 .pd-buy .step button{width:46px;height:50px}
-.pd-buy .go{flex:1;border:0;border-radius:16px;background:var(--wine);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;padding:0 12px}
+.pd-buy .go{flex:1;border:0;border-radius:16px;background:var(--fill);color:var(--on);font-size:15.5px;font-weight:600;cursor:pointer;padding:0 12px}
 .lb{position:fixed;inset:0;z-index:40;background:#1E0812;display:flex;flex-direction:column}
 .lb .x{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:2}
 .lb-sc{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;-webkit-overflow-scrolling:touch}
@@ -374,19 +239,8 @@ html.men .sec.men-sec .add svg{width:16px;height:16px;flex:0 0 auto}
 .lb.zoom .lb-sc img{width:min(230vw,1600px);cursor:zoom-out}
 .lb-tip{margin:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13.5px;color:#F2CDBF}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;background:#3B1327;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;box-shadow:0 10px 24px rgba(59,19,39,.3);white-space:nowrap}
-html.men .pd-photo,html.men .pd-mini img,html.men .pd-thumbs button{background:#1E2023}
-html.men .pd-photo{box-shadow:inset 0 0 0 1px #2C2E33,0 12px 26px rgba(0,0,0,.45)}
-html.men .pd-info h2,html.men .pd-price b,html.men .pd-info h3,html.men .pd-more h3{background:var(--silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html.men .pd-zoom{background:rgba(14,15,17,.85);border-color:#4A4D53;color:#E9EBEE}
-html.men .pd-ic .n,html.men .pd-v[aria-pressed="true"]{color:#111214}
-html.men .pd-v[aria-pressed="true"]{background:var(--silver);border-color:#C9CDD3}
-html.men .pd-specs dd::before{border-bottom-color:#3A3D43}
-html.men .pd-mini{box-shadow:inset 0 0 0 1px #2C2E33}
-html.men .pd-buy .go{background:var(--silver);color:#111214}
-html.men .pd-buy .add{background:var(--silver);color:#111214}
 @media (min-width:860px){
   .pd{background:rgba(59,19,39,.5);align-items:center;justify-content:center;padding:28px}
-  html.men .pd{background:rgba(0,0,0,.65)}
   .pd-in{flex:0 1 980px;max-height:100%;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(59,19,39,.35)}
   .pd-top{padding-top:10px;padding-bottom:10px}
   .pd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;padding-top:22px}
@@ -399,13 +253,156 @@ html.men .pd-buy .add{background:var(--silver);color:#111214}
   .pd-in{animation:pdIn .22s ease-out}
   @keyframes pdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+/* ============ B3 · la marca para hombre ============
+   .b3    colores de B3: en toda la página (html), en la franja de «Todos» o en la ficha de un producto de hombre
+   .b3pg  estar dentro de B3: portada con el logo, categorías propias y sus productos
+   .blu   colores de Blushy dentro de una página que en ese momento está en B3 */
+.blu,.b3{color:var(--ink)}
+.b3{
+  --bg:#23262D; --paper:#2A2D35; --blush:#363A44; --line:#3F444F; --field:#1B1D23; --ph:#F1F2F4;
+  --rose:#35CBFA; --wine:#F3F5F8; --ink:#F3F5F8; --muted:#AEB5C0;
+  --gold-a:#9AA1AC; --gold-b:#F3F5F8; --gold-c:#C9CED7;
+  --fill:linear-gradient(170deg,#45D8FF 0%,#17B3F1 55%,#0E98E8 100%); --fill-line:#17B3F1; --on:#04121B; --step:#5B6370;
+  --glass:rgba(24,26,32,.88); --edge:#565D6A; --dots:#4F5562;
+  --tag:#F3F5F8; --tag-on:#14161A; --out:#14161A; --out-on:#D5DAE2;
+  --sh:inset 0 0 0 1px #3F444F,0 10px 24px rgba(0,0,0,.28); --sh2:inset 0 0 0 1px #3F444F,0 14px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+/* la letra de B3 solo va en lo de B3: si cambiara toda la página al bajar, los textos se correrían */
+.b3pg,.sec.b3,.pd.b3{--display:"Saira","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* fondo: el gris carbón del logo, con la luz arriba */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(130% 60% at 50% 6%,#4C4F59 0%,#373A43 34%,#25282F 68%,#1B1D22 100%)}
+html.b3 body::after{opacity:1}
+html.b3 body::before{background:#1B1D23}
+/* cabecera: los dos logos están uno encima del otro y se cruzan */
+.top .brand{display:grid;width:68px;height:46px}
+.top .brand img{grid-area:1/1}
+.top .brand .lb3{width:80px;max-width:none;margin-left:-5px;opacity:0;transform:scale(.8)}
+html.b3 .top .brand .lbl{opacity:0;transform:scale(.8)}
+html.b3 .top .brand .lb3{opacity:1;transform:none}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#A4ABB7 16%,#35CBFA 52%,#0E86DE 80%,transparent)}
+html.b3 .top::after{opacity:1}
+html.b3 .top{background:rgba(27,29,35,.94);border-bottom-color:transparent}
+html.b3 .search input{background:#2A2D35;border-color:#4A505C}
+html.b3 .search input:focus{background:#1B1D23;border-color:var(--rose)}
+html.b3 ::placeholder{color:#99A0AC;opacity:1}
+html.b3 .cartbtn{background:var(--fill);color:var(--on);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html.b3 .cartbtn .n{background:#14161A;color:#F3F5F8;border-color:#35CBFA}
+html.b3 .chip{border-color:#4A505C;color:#C9CED7}
+html.b3 .chip[aria-pressed="true"]{background:#F3F5F8;border-color:#F3F5F8;color:#14161A}
+html.b3 .chip.promo{color:#35CBFA;border-color:#2D6580}
+/* la categoría de hombre en la barra de Blushy */
+.chip.b3c{padding-left:8px;padding-right:14px;color:#F3F5F8;border-color:#23262D;background:#1F2127 linear-gradient(165deg,#50535E,#1F2127 72%)}
+.chip.b3c>span{display:flex;align-items:center;gap:6px}
+.chip.b3c img{height:23px;width:auto;margin-block:-4px}
+html.b3 .chip.b3c{color:#F3F5F8;border-color:#35CBFA;background:#1B1D23}
+/* franja de B3 en «Todos»: cuando la página pasa a B3, la franja se funde con el fondo */
+.sec.b3{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding:20px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));background-color:#25282F}
+html.b3 .sec.b3{background-color:transparent}
+.b3head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.b3head img{flex:0 0 auto;width:112px;height:auto;margin:-6px 0 -6px -6px}
+.b3head h2{margin:0;flex-direction:column;gap:1px}
+.sec.b3 h2,.b3pg .sec h2{font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.b3pg .sec h2{font-size:clamp(16.5px,5.35vw,21px);justify-content:space-between;flex-wrap:nowrap}
+.b3pg .sec h2 small{flex:0 0 auto}
+.sec.b3 h2 small,.b3pg .sec h2 small{font-size:13px;letter-spacing:0;text-transform:none}
+.b3go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:16px auto 0;padding:13px 18px;border:1.5px solid #6D7583;border-radius:12px;background:none;color:#F3F5F8;font-family:var(--display);font-style:italic;font-weight:700;font-size:15px;cursor:pointer}
+@media (min-width:640px){.sec.b3{margin-left:0;margin-right:0;padding:24px;border-radius:26px}.b3head img{width:150px}.sec.b3 h2{font-size:27px}.b3pg .sec h2{font-size:28px}}
+/* tarjetas de hombre */
+.card.hc{position:relative;padding:0;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#30333C,#24272E)}
+.card.hc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.card.hc .ph{border-radius:0;aspect-ratio:1/1.03}
+.card.hc h3{margin:12px 12px 0;font-size:14.5px}
+.card.hc>p{margin:4px 12px 0;line-height:1.35;-webkit-line-clamp:3}
+.card.hc .pr{margin:auto 12px 0;padding-top:10px}
+.card.hc .pr b{font-weight:600;font-size:19px;letter-spacing:-.01em}
+.card.hc .act{margin:10px 10px 12px}
+.card.hc .add,.card.hc .ask{border-radius:10px;padding:11px 6px;font-size:13px;gap:6px}
+.card.hc .add{white-space:nowrap}
+.card.hc .add svg{flex:0 0 auto;width:16px;height:16px}
+.card.hc .step{border-radius:10px}
+.card.hc.agot .ph img{filter:grayscale(.6);opacity:.7}
+.ph img.nofoto,.pd-photo img.nofoto,.pd-mini img.nofoto{object-fit:contain;padding:16%;background:#25282F}
+/* dentro de B3: portada */
+.b3hero,.b3foot{display:none}
+.b3pg .hero{display:none}
+.b3pg .b3hero{display:block;position:relative;height:clamp(198px,54vw,400px);margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));overflow:hidden}
+.b3m{position:absolute;left:-5%;bottom:0;height:100%;width:auto;max-width:none}
+.b3t{position:absolute;right:0;top:50%;width:61%;transform:translateY(-52%);text-align:center}
+.b3l{display:block;width:100%;height:auto}
+.b3t p{margin:-4px 0 0;font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(13px,3.7vw,21px);color:#D9DDE5}
+@media (min-width:760px){.b3m{left:2%}.b3t{right:4%;width:50%}}
+/* dentro de B3: categorías inclinadas, como las letras del logo */
+.b3pg .chips{gap:7px;padding-inline:6px}
+.b3pg .chip{font-family:var(--display);font-style:italic;font-weight:700;font-size:13px;border-radius:8px;padding:7px 14px;transform:skewX(-16deg)}
+.b3pg .chip>span{display:inline-flex;align-items:center;gap:6px;transform:skewX(16deg)}
+html.b3pg .chip[aria-pressed="true"]{background:var(--fill);border-color:#45D8FF;color:var(--on)}
+.b3pg .chip small{font-family:var(--body);font-style:normal;font-weight:500;font-size:11px;color:#35CBFA}
+html.b3pg .chip[aria-pressed="true"] small{color:inherit}
+html.b3pg .chip.back{background:#FBEEF2;border-color:#F0CAD5;color:#5A1838;font-family:var(--body);font-style:normal;font-weight:600;padding-left:10px}
+.b3pg .chip.back{position:sticky;left:0;z-index:1;box-shadow:-9px 0 0 #1B1D23,7px 0 9px -1px #1B1D23}
+.b3pg .chip.back>span{position:relative;top:1px}
+.b3pg .chip.back svg{margin-right:-2px}
+/* filtros por tipo de perfume */
+.notes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:1px}
+.notes::-webkit-scrollbar{display:none}
+.nota{flex:1 0 82px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:10px;border:1px solid #4A505C;background:#1F2127;color:#D5DAE2;font-size:12px;line-height:1.2;cursor:pointer}
+.nota svg{color:#F3F5F8}
+.nota[aria-pressed="true"]{background:var(--fill);border-color:#45D8FF;color:var(--on)}
+.nota[aria-pressed="true"] svg{color:inherit}
+/* secciones de B3 que todavía no tienen productos */
+.b3soon{display:grid;justify-items:center;text-align:center;padding:30px 22px 28px;border-radius:16px;background:linear-gradient(180deg,#30333C,#24272E);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.b3soon svg{width:78px;height:78px;color:#35CBFA}
+.b3soon h3{margin:12px 0 0;font-family:var(--display);font-style:italic;font-weight:700;font-size:20px;line-height:1.2}
+.b3soon p{margin:7px 0 0;max-width:34ch;color:var(--muted);font-size:14px}
+.b3soon a{width:auto;margin-top:18px;padding:13px 22px}
+.b3pg .b3foot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;font-family:var(--display);font-style:italic;font-weight:700;font-size:15px;line-height:1.3;color:#D9DDE5}
+.b3foot img{width:92px;height:auto}
+/* dentro de B3: cómo pedir se abre y se cierra */
+.b3pg .how h2{display:flex;align-items:center;justify-content:space-between;margin:0;cursor:pointer}
+.b3pg .how h2::after{content:"\203A";font-family:var(--body);font-style:normal;font-weight:400;font-size:30px;line-height:1}
+.b3pg .how:not(.open) ol{display:none}
+.b3pg .how.open h2{margin-bottom:14px}
+.b3pg .how.open h2::after{transform:rotate(90deg)}
+/* lo demás de la página en colores de B3 */
+html.b3 .how{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.b3pg .how h2,.b3pg .fin h2{font-weight:700;font-size:21px}
+html.b3 .how li i{background:var(--fill);color:var(--on)}
+html.b3 .how li span{color:#C9CED7}
+html.b3 .fin{border-color:var(--line);box-shadow:none}
+html.b3 .buy{background:var(--fill);color:var(--on);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+html.b3 .buy svg,html.b3 .bar .bl svg{color:inherit}
+html.b3 .buy.soft{background:var(--blush);color:var(--ink);box-shadow:none}
+html.b3 .bar{background:linear-gradient(180deg,rgba(27,29,34,0),#1B1D22 40%)}
+html.b3 .bar button{background:var(--fill);color:var(--on);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html.b3 .bar button b{color:inherit;white-space:nowrap}
+.b3pg .bar button b{font-family:var(--body);font-weight:600;font-size:17px}
+html.b3 .veil{background:rgba(8,9,11,.62)}
+html.b3 .toast{background:#F3F5F8;color:#14161A;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+@media (min-width:860px){.pd.b3{background:rgba(8,9,11,.66)}}
+.lb.b3{background:#121317}
+.lb.b3 .lb-tip{color:#C9CED7}
+@media (prefers-reduced-motion:no-preference){
+  html,.top,.search input,.cartbtn{transition:background-color .45s ease,border-color .45s ease}
+  .chip{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  /* las tarjetas pegadas a la franja cambian al mismo ritmo que el fondo */
+  .sec h2,.sec h2 small,.card.junto,.card.junto :is(h3,p,b,s,.ask){transition:background-color .45s ease,color .45s ease,box-shadow .45s ease}
+  body::after,.top::after{transition:opacity .5s ease}
+  .top .brand img{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.3,1)}
+  html.b3 .sec.b3{transition:background-color .4s ease .5s}
+  .b3pg .b3m{animation:b3a .7s ease-out both}
+  .b3pg .b3t{animation:b3b .7s cubic-bezier(.2,.8,.3,1) .12s both}
+  @keyframes b3a{from{opacity:0}}
+  @keyframes b3b{from{opacity:0;transform:translate(26px,-52%)}}
+}
 </style>
 </head>
 <body>
+<script>/* enlace directo a B3: la página abre de una vez con su fondo y su logo */if(/^#(b3|caballeros|hombres?)\b/i.test(location.hash))document.documentElement.className="b3 b3pg"</script>
 <header class="top">
   <div class="wrap gut">
     <div class="row">
-      <a class="brand" href="#inicio" aria-label="Blushy, inicio"><img id="brandLogo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="68" height="46"></a>
+      <a class="brand" id="brand" href="#inicio" aria-label="Blushy, inicio"><img class="lbl" src="img/logo.png" alt="" width="68" height="46"><img class="lb3" src="img/b3-logo-s.webp" alt="" width="80" height="46"></a>
       <div class="search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input id="q" type="search" placeholder="Buscar productos" aria-label="Buscar productos" autocomplete="off">
@@ -421,26 +418,23 @@ html.men .pd-buy .add{background:var(--silver);color:#111214}
 
 <main class="wrap gut" id="inicio">
   <section class="hero">
-    <img class="menban" src="img/caballeros-banner.jpg" alt="Caballeros: fragancias con carácter" width="1258" height="516" loading="lazy">
     <svg class="spark" style="left:8%;top:13%" width="22" height="22" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
     <svg class="spark" style="right:9%;top:24%" width="16" height="16" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
     <svg class="spark" style="left:13%;top:40%" width="18" height="20" viewBox="-15 -15 30 30" aria-hidden="true"><path fill="currentColor" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"/></svg>
-    <img class="logo" id="heroLogo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="640" height="435">
-    <p class="k" id="heroK">Maquillaje original · Florencia, Caquetá</p>
-    <h1 id="heroH">Escoge tu maquillaje y <em>pídelo por WhatsApp</em></h1>
+    <img class="logo" src="img/logo.png" alt="Blushy Makeup &amp; Beauty" width="640" height="435">
+    <p class="k">Maquillaje original · Florencia, Caquetá</p>
+    <h1>Escoge tu maquillaje y <em>pídelo por WhatsApp</em></h1>
     <div class="pills">
       <span class="pill" id="promoPill">✨ <b id="pctTxt">−10%</b> en <span id="nPromo"></span> productos marcados</span>
       <span class="pill g">💗 Te respondemos con el total y la entrega</span>
     </div>
   </section>
-  <div class="trust" aria-label="Cómo te atendemos">
-    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"></path></svg><span>Atención personalizada</span></div>
-    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="m3 7.5 9 4.5 9-4.5M12 12v9"></path></svg><span>Domicilio en Florencia</span></div>
-    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M2.5 10h19M6.5 15h4"></path></svg><span>Nequi y Bancolombia</span></div>
-  </div>
-  <div class="notes" id="notes" aria-label="Tipo de perfume"></div>
+  <section class="b3hero" aria-label="B3, la marca para hombre">
+    <img class="b3m" src="img/b3-modelo.webp" alt="" width="644" height="516">
+    <div class="b3t"><img class="b3l" src="img/b3-logo.webp" alt="B3" width="920" height="564"><p>Tu esencia, tu estilo.</p></div>
+  </section>
   <div id="list"></div>
-  <img class="menfoot" src="img/blushy-men.jpg" alt="Blushy Men, fragrance collection. El aroma también es personalidad." width="1253" height="216" loading="lazy">
+  <div class="b3foot" id="b3foot"><img src="img/b3-logo-s.webp" alt="B3" width="264" height="153"><span>El aroma también<br>es personalidad.</span></div>
 
   <section class="how" aria-labelledby="howT">
     <h2 id="howT">Cómo pedir</h2>
@@ -473,7 +467,7 @@ html.men .pd-buy .add{background:var(--silver);color:#111214}
 
 <div class="bar gut" id="bar" hidden><button type="button" id="barBtn"><span class="bl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.9h2c.6 0 1.1.4 1.2 1L6 7"></path><path d="M6 7h13.4c.8 0 1.4.8 1.2 1.6l-1.3 5.3c-.2.9-1 1.5-1.9 1.5H9.3c-.9 0-1.7-.7-1.9-1.6L6 7Z"></path><circle cx="9.7" cy="19.1" r="1.35"></circle><circle cx="17.1" cy="19.1" r="1.35"></circle><path fill="currentColor" stroke="none" transform="translate(13.3 11.2) scale(.16)" d="M0 15c2-11 4-13 15-15C4-2 2-4 0-15c-2 11-4 13-15 15 11 2 13 4 15 15z"></path></svg><span id="barTxt">Comprar ahora</span></span><b id="barTot">$ 0</b></button></div>
 
-<div class="pd" id="pd" hidden>
+<div class="pd blu" id="pd" hidden>
   <div class="pd-in" id="pdIn" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pdName">
     <div class="pd-top gut">
       <button class="pd-back" id="pdBack" type="button" aria-label="Volver a la tienda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Volver</button>
@@ -515,7 +509,7 @@ html.men .pd-buy .add{background:var(--silver);color:#111214}
     <div class="tot"><span>Total productos</span><b id="sumTot">$ 0</b></div>
     <div class="save" id="sumSave" hidden></div>
     <div class="field"><label for="nombre">Tu nombre</label><input id="nombre" type="text" placeholder="Ej: Laura Gómez" autocomplete="name"></div>
-    <div class="field"><label for="nota">Tono, barrio o algo que debamos saber (opcional)</label><textarea id="nota" rows="2" placeholder="Ej: domicilio en el barrio La Estrella"></textarea></div>
+    <div class="field"><label for="nota" id="notaL">Tono, barrio o algo que debamos saber (opcional)</label><textarea id="nota" rows="2" placeholder="Ej: domicilio en el barrio La Estrella"></textarea></div>
     <a class="send" id="send" href="#" target="_blank" rel="noopener">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
       Enviar pedido por WhatsApp
@@ -528,46 +522,55 @@ html.men .pd-buy .add{background:var(--silver);color:#111214}
 <script>
 let PRODUCTS = [], byH = {}, UPDATED = "", PCT = 10, REF = {};
 const PHONE = "573227985943";
-const CATS = ["Combos","Llaveros","Caballeros","Rostro","Rubor e iluminador","Labios","Cejas","Ojos","Skincare","Fragancias","Bolsos","Sandalias","Accesorios"];
-const MEN = "Caballeros";
-// Filtros de Caballeros por tipo de perfume (se buscan en el nombre y la descripción)
+const G = id => document.getElementById(id);
+const CATS = ["Combos","Llaveros","B3","Rostro","Rubor e iluminador","Labios","Cejas","Ojos","Skincare","Fragancias","Bolsos","Sandalias","Accesorios"];
+/* B3, la marca para hombre, vive en esta misma tienda. En la Caja sus categorías empiezan por «B3 » (B3 Perfumes, B3 Busos…) y cada una sale
+   aquí como sección de B3; las que todavía no tienen productos salen con «pronto». «Caballeros» es el nombre viejo de B3 Perfumes. */
+const B3 = "B3", B3_SEC = ["Perfumes", "Busos", "Pantalones", "Correas"], ROOT = document.documentElement;
+let cat = "Todos", b3s = "Perfumes", nota = "", blY = 0;
+const b3Of = p => p.c.startsWith("B3 ") ? p.c.slice(3) : "";
+// Perfumes unisex (dice "unisex" en la descripción): salen en Fragancias (Blushy) y en Perfumes (B3)
+const uni = p => /unisex/i.test(p.d);
+const inCat = (p, c) => p.c === c || (c === "Fragancias" && uni(p) && b3Of(p) === "Perfumes");
+const inB3 = (p, s) => s === "Todo" ? !!b3Of(p) || (uni(p) && p.c === "Fragancias") : b3Of(p) === s || (s === "Perfumes" && uni(p) && p.c === "Fragancias");
+const b3Secs = () => [...new Set([...B3_SEC, ...PRODUCTS.map(b3Of).filter(Boolean)])];
+const b3Con = () => b3Secs().filter(s => PRODUCTS.some(p => inB3(p, s)));
+const b3Ini = () => b3Con().length > 1 ? "Todo" : b3Con()[0] || "Perfumes";
+const b3Tit = s => s === "Perfumes" ? "Perfumes para hombre" : s === "Todo" ? "Todo para hombre" : s;
+// ¿La ficha del producto se abre con la imagen de B3? Los unisex, según por dónde se entre: desde Fragancias salen como Blushy
+const deB3 = p => cat === B3 ? inB3(p, "Todo") : !!b3Of(p) && !(cat === "Fragancias" && uni(p));
+const blCat = p => b3Of(p) ? "Fragancias" : p.c;
+const catName = p => deB3(p) ? "B3 · " + (b3Of(p) || "Perfumes") : blCat(p);
+const afin = (p, x) => deB3(p) ? inB3(x, b3Of(p) || "Perfumes") : inCat(x, blCat(p));
+const texto = p => norm(p.n + " " + p.d + " " + p.c + (b3Of(p) ? " hombre caballeros" : ""));
+const hola = b => b ? "Hola B3 👋" : "Hola Blushy 💗";
+const soloB3 = () => { const k = Object.keys(cart); return k.length > 0 && k.every(h => b3Of(byH[h]) && (cat === B3 || !uni(byH[h]))); };
+const plano = x => { try { x = decodeURIComponent(x || ""); } catch (e) {} return norm(x).replace(/[^a-z0-9]/g, ""); };
+// Enlaces directos: #b3, #caballeros (el que ya se compartió), #hombre, #perfumes-hombre, #b3-busos, #busos…
+// Devuelve la sección, "" si es la entrada de B3 o null si no es de B3
+function b3Link(raw) {
+  const s = plano(raw);
+  if (/^(b3|caballeros?|hombres?)$/.test(s)) return "";
+  if (/^(b3)?perfumes?(de|para)?(hombres?|caballeros?)$/.test(s)) return "Perfumes";
+  const t = s.replace(/^b3/, ""), hit = t && b3Secs().find(x => plano(x) === t);
+  return hit && (t !== s || hit !== "Perfumes") ? hit : null;
+}
+// Filtros de los perfumes de hombre (se buscan en el nombre y la descripción)
 const NOTAS = { "Importados": /import/, "Árabes": /arabe|lattafa|armaf|afnan|rasasi|haramain/, "Frescos": /fresc|citric|marin|acuatic|menta|lavanda|bergamota/, "Amaderados": /amader|madera|cedro|sandalo|vetiver|oud|cuero|especiad/, "Dulces": /dulce|vainilla|ambar|caramel|tonka|gourmand/ };
 const SV = d => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const NOTA_IC = { "Importados": SV('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/>'), "Árabes": SV('<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z"/>'), "Frescos": SV('<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/>'), "Amaderados": SV('<path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/>'), "Dulces": SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>') };
-const CART_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.9h2c.6 0 1.1.4 1.2 1L6 7"></path><path d="M6 7h13.4c.8 0 1.4.8 1.2 1.6l-1.3 5.3c-.2.9-1 1.5-1.9 1.5H9.3c-.9 0-1.7-.7-1.9-1.6L6 7Z"></path><circle cx="9.7" cy="19.1" r="1.35"></circle><circle cx="17.1" cy="19.1" r="1.35"></circle></svg>';
-let nota = "";
-// Perfumes unisex (dice "unisex" en la descripción): salen en Fragancias y en Caballeros
-const inCat = (p, c) => p.c === c || (/unisex/i.test(p.d) && (c === MEN || c === "Fragancias") && (p.c === MEN || p.c === "Fragancias"));
-function notes() {
-  const el = document.getElementById("notes"); el.textContent = "";
-  if (cat !== MEN) return;
-  for (const k in NOTAS) {
-    const b = document.createElement("button"); b.type = "button"; b.className = "nota";
-    b.setAttribute("aria-pressed", String(nota === k));
-    b.innerHTML = NOTA_IC[k] + "<span>Perfumes<br>" + k + "</span>";
-    b.onclick = () => { nota = nota === k ? "" : k; notes(); list(); };
-    el.appendChild(b);
-  }
-}
-// Al entrar a Caballeros: tienda en gris, plateado y negro, con el logo plateado
-function theme() {
-  const m = cat === MEN;
-  document.documentElement.classList.toggle("men", m);
-  document.getElementById("brandLogo").src = m ? "img/logo-men.png" : "img/logo.png";
-  if (!m) nota = "";
-  notes();
-  document.getElementById("heroLogo").src = m ? "img/logo-plata.png" : "img/logo.png";
-  document.getElementById("heroK").textContent = m ? "Lociones para caballero · Florencia, Caquetá" : "Maquillaje original · Florencia, Caquetá";
-  document.getElementById("heroH").innerHTML = m ? "Escoge tu loción y <em>pídela por WhatsApp</em>" : "Escoge tu maquillaje y <em>pídelo por WhatsApp</em>";
-}
+const PRONTO_IC = { "Busos": SV('<path d="M8.6 4.4 5 5.9a2 2 0 0 0-1.2 1.5L2.5 15l2.8.7L6.300 12v8.500h11.400V12l1 3.700 2.800-.7-1.300-7.600A2 2 0 0 0 19 5.900l-3.600-1.500"/><path d="M8.600 4.400C9 3.200 10.300 2.600 12 2.600s3 .6 3.400 1.800c-.2 2.200-1.600 3.800-3.400 3.800S8.800 6.600 8.600 4.400Z"/><path d="M8.800 20.500 9.600 16h4.800l.8 4.500M11 8.400v2.800M13 8.400v2.800"/>'), "Pantalones": SV('<path d="M7.200 2.800h9.600l1.700 18.400h-4.700L12 9.400l-1.800 11.800H5.500Z"/><path d="M6.900 6h10.200M12 6v3.400M6.800 8.800c1.500 0 2.500-.9 2.700-2.800M17.200 8.800c-1.500 0-2.500-.9-2.700-2.800"/>'), "Correas": SV('<path d="M7 9H2.800a.8.800 0 0 0-.8.8v4.400a.8.8 0 0 0 .8.8H7M15 9h6.200a.8.8 0 0 1 .8.800v4.400a.8.8 0 0 1-.8.8H15"/><rect x="7" y="7" width="8" height="10" rx="1.600"/><path d="M11 12h4M18 12h.01M20 12h.01"/>') };
+const CART_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.9h2c.6 0 1.1.4 1.2 1L6 7"></path><path d="M6 7h13.4c.8 0 1.4.8 1.2 1.6l-1.3 5.3c-.2.9-1 1.5-1.9 1.500H9.3c-.9 0-1.7-.7-1.9-1.6L6 7Z"></path><circle cx="9.7" cy="19.1" r="1.35"></circle><circle cx="17.1" cy="19.1" r="1.35"></circle></svg>';
 const fmt = n => "$ " + Math.round(n).toLocaleString("es-CO").replace(/,/g, ".");
 const price = p => p.o || p.p;
 const wa = text => "https://api.whatsapp.com/send?phone=" + PHONE + "&text=" + encodeURIComponent(text);
-let cat = "Todos", q = "", cart = {}, finSeen = false;
+let q = "", cart = {}, finSeen = false;
 try { cart = JSON.parse(localStorage.getItem("blushy-cart") || "{}") || {}; } catch (e) { cart = {}; }
 const save = () => { try { localStorage.setItem("blushy-cart", JSON.stringify(cart)); } catch (e) {} };
-const img = p => (p.f && /^img\//.test(p.f)) ? p.f : "img/" + p.h + ".jpg";
-const noPhoto = im => { im.onerror = () => { im.onerror = null; im.src = "img/logo.png"; }; };
+const img = p => p.f === SIN.bl ? sinFoto(p) : (p.f && /^img\//.test(p.f)) ? p.f : "img/" + p.h + ".jpg";
+// Producto sin foto: sale el logo de su marca
+const SIN = { bl: "img/logo.png", b3: "img/b3-logo-s.webp" }, sinFoto = p => b3Of(p) ? SIN.b3 : SIN.bl;
+const noPhoto = (im, p) => { im.classList.toggle("nofoto", img(p) === SIN.b3); im.onerror = () => { im.onerror = null; im.classList.toggle("nofoto", !!b3Of(p)); im.src = sinFoto(p); }; };
 // Datos al día: la tarea de la Caja los escribe cada noche en una hoja de Google pública (solo lectura, sin costos).
 // Si la hoja no responde, se usa la copia de productos.json que está en esta misma página.
 const SHEET = "1hKsUXRY9YM4Q7Ovum1jfhwkWwkOVsFsHn_Mz8wtS8xc";
@@ -601,27 +604,98 @@ async function fromSheet() {
 // precio anterior real en Blushy (ref.json = precio con el que se publicó al llegar): solo se muestra si es mayor que el precio de hoy y el producto no tiene promo
 const refOf = p => { const r = REF[p.h]; return (!p.o && r > p.p) ? r : 0; };
 
+/* ---- Blushy o B3 ---- */
+// Colores, fondo y logo
+let skinOn = null;
+function skin(on) {
+  if (skinOn === on) return; skinOn = on;
+  ROOT.classList.toggle("b3", on);
+  const t = document.querySelector('meta[name="theme-color"]'); if (t) t.content = on ? "#1B1D23" : "#FBEEF2";
+}
+// En «Todos», al llegar a la franja de B3 la página entera se pasa a B3 y al seguir de largo vuelve a Blushy.
+// Espera un instante, para no parpadear cuando la franja pasa rápido.
+let franja = null, skT = 0, tick = 0;
+function enB3() {
+  if (cat === B3) return true;
+  if (!franja) return false;
+  const r = franja.getBoundingClientRect(), y = window.innerHeight * 0.55; return r.top < y && r.bottom > y;
+}
+function watch() { franja = cat === B3 ? null : document.querySelector("#list .sec.b3"); clearTimeout(skT); skT = 0; skin(enB3()); }
+function onMove() {
+  tick = 0;
+  if (enB3() === skinOn) { clearTimeout(skT); skT = 0; }
+  else if (!skT) skT = setTimeout(() => { skT = 0; skin(enB3()); }, 130);
+}
+window.addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(onMove); }, { passive: true });
+window.addEventListener("resize", onMove);
+// Entrar o salir de B3: portada, buscador, textos y pestaña del navegador
+const T0 = document.title, ICO = [...document.querySelectorAll('link[rel="icon"]')].map(l => [l, l.getAttribute("href")]);
+function place() {
+  const m = cat === B3;
+  ROOT.classList.toggle("b3pg", m);
+  G("brand").setAttribute("aria-label", m ? "B3, inicio" : "Blushy, inicio");
+  G("q").placeholder = m ? "Buscar en B3" : "Buscar productos";
+  G("nombre").placeholder = m ? "Ej: Andrés Gómez" : "Ej: Laura Gómez";
+  G("notaL").textContent = (m ? "Talla" : "Tono") + ", barrio o algo que debamos saber (opcional)";
+  G("waBtn").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(hola(m));
+  G("b3foot").hidden = b3s !== "Perfumes" && b3s !== "Todo";
+  if (TOP) { document.title = m ? "B3 · " + b3Tit(b3s) : T0; ICO.forEach(([l, h]) => { l.href = m ? h.replace("icono-", "b3-icono-") : h; }); }
+}
+// El enlace dice en qué sección de B3 se está: sirve para compartirla y para que «atrás» vuelva a Blushy
+const b3Hash = () => "#b3" + (b3s === b3Ini() ? "" : "-" + plano(b3s));
+const setUrl = () => { try { history.replaceState(null, "", location.pathname + location.search + (cat === B3 ? b3Hash() : "")); } catch (e) {} };
+// Cambiar de categoría (nav = 1 cuando la persona tocó algo; 0 cuando lo pide el enlace o el botón «atrás»)
+function go(c, s, nav) {
+  const was = cat === B3, m = c === B3;
+  if (m && !was) blY = window.scrollY;
+  cat = c; nota = ""; if (m) b3s = s || b3Ini();
+  if (m !== was) { q = ""; G("q").value = ""; }
+  place(); chips(); list(); summary();
+  if (nav) {
+    try { if (m && !was) location.hash = b3Hash(); else if (m) setUrl(); else if (was) history.pushState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+  if (m !== was) window.scrollTo(0, m || nav ? 0 : blY);
+  else window.scrollTo({ top: G("list").offsetTop - 120, behavior: "smooth" });
+  showChip();
+}
+function showChip() {
+  const el = G("chips"), ch = el.querySelector('[aria-pressed="true"]'), bk = el.querySelector(".back"), w = bk ? bk.offsetWidth + 14 : 0;
+  if (ch) el.scrollLeft = ch.offsetLeft - w - (el.clientWidth - w - ch.offsetWidth) / 2;
+}
+G("brand").onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 function chips() {
-  const el = document.getElementById("chips"); el.textContent = "";
-  for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), ...CATS.filter(c => PRODUCTS.some(p => inCat(p, c)))]) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip" + (c.startsWith("Promo") ? " promo" : "") + (c === MEN ? " men" : "");
-    b.textContent = c; b.setAttribute("aria-pressed", String(c === cat));
-    b.onclick = () => { cat = c; theme(); chips(); list(); window.scrollTo({ top: document.getElementById("list").offsetTop - 120, behavior: "smooth" }); };
-    el.appendChild(b);
+  const el = G("chips"); el.textContent = ""; el.setAttribute("aria-label", cat === B3 ? "Categorías de B3" : "Categorías");
+  const add = (txt, on, fn, cls, ic, tag) => {
+    const b = document.createElement("button"), s = document.createElement("span"); b.type = "button"; b.className = "chip" + (cls ? " " + cls : "");
+    s.textContent = txt; if (ic) s.insertAdjacentHTML("afterbegin", ic);
+    if (tag) { const t = document.createElement("small"); t.textContent = tag; s.appendChild(t); }
+    if (on !== null) b.setAttribute("aria-pressed", String(on));
+    b.appendChild(s); b.onclick = fn; el.appendChild(b);
+  };
+  if (cat === B3) {
+    const con = b3Con();
+    add("Blushy", null, () => go("Todos", "", 1), "back", '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>');
+    el.firstChild.setAttribute("aria-label", "Volver a Blushy");
+    for (const s of [...(con.length > 1 ? ["Todo"] : []), ...b3Secs()]) add(s, s === b3s, () => go(B3, s, 1), "", "", s === "Todo" || con.includes(s) ? "" : "pronto");
+    return;
+  }
+  // B3 va de primeras, para que se vea sin tener que correr la barra
+  for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), B3, ...CATS.filter(c => c !== B3)]) {
+    if (c === B3) { const con = b3Con(); add(con.length > 1 ? "Hombre" : "Perfumes hombre", false, () => go(B3, "", 1), "b3c", '<img src="img/b3-logo-s.webp" alt="B3" width="38" height="22">'); }
+    else if (!CATS.includes(c) || PRODUCTS.some(p => inCat(p, c))) add(c, c === cat, () => go(c, "", 1), c.startsWith("Promo") ? "promo" : "");
   }
 }
-function control(p) {
+function control(p, hc) {
   const wrap = document.createElement("div"); wrap.className = "act";
   if (p.s <= 0) {
     const a = document.createElement("a"); a.className = "ask"; a.target = "_blank"; a.rel = "noopener";
-    a.href = wa("Hola Blushy 💗, ¿cuándo vuelve a llegar " + p.n + "? ✨"); a.textContent = "Preguntar cuándo llega";
+    a.href = wa(hola(hc) + ", ¿cuándo vuelve a llegar " + p.n + "?" + (hc ? "" : " ✨")); a.textContent = "Preguntar cuándo llega";
     wrap.appendChild(a); return wrap;
   }
   const qty = cart[p.h] || 0;
   if (!qty) {
     const b = document.createElement("button"); b.type = "button"; b.className = "add"; b.textContent = "Agregar";
-    if (p.c === MEN) b.innerHTML = CART_SVG + "Agregar al carrito";
+    if (hc) b.innerHTML = CART_SVG + "Agregar al carrito";
     b.onclick = () => setQty(p.h, 1); wrap.appendChild(b); return wrap;
   }
   wrap.appendChild(stepper(p, qty)); return wrap;
@@ -635,10 +709,10 @@ function stepper(p, qty) {
   plus.disabled = qty >= p.s; plus.onclick = () => setQty(p.h, qty + 1);
   s.append(m, n, plus); return s;
 }
-function card(p) {
-  const a = document.createElement("article"); a.className = "card" + (p.s <= 0 ? " agot" : "");
+function card(p, hc) {
+  const a = document.createElement("article"); a.className = "card" + (hc ? " hc" : "") + (p.s <= 0 ? " agot" : "");
   const ph = document.createElement("div"); ph.className = "ph";
-  const im = document.createElement("img"); noPhoto(im); im.src = img(p); im.alt = p.n; im.loading = "lazy"; im.width = 300; im.height = 300;
+  const im = document.createElement("img"); noPhoto(im, p); im.src = img(p); im.alt = p.n; im.loading = "lazy"; im.width = 300; im.height = 300;
   ph.appendChild(im);
   if (p.s <= 0) { const t = document.createElement("span"); t.className = "tag out"; t.textContent = "Agotado"; ph.appendChild(t); }
   else if (p.o) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "−" + PCT + "%"; ph.appendChild(t); }
@@ -652,30 +726,74 @@ function card(p) {
   else if (refOf(p)) { const s = document.createElement("s"); s.textContent = fmt(refOf(p)); const k = document.createElement("small"); k.textContent = "Precio anterior"; pr.append(s, k); }
   ph.onclick = h.onclick = d.onclick = () => openPd(p.h);
   h.tabIndex = 0; h.setAttribute("role", "link"); h.onkeydown = e => { if (e.key === "Enter") openPd(p.h); };
-  a.append(ph, h, d, pr, control(p)); return a;
+  a.append(ph, h, d, pr, control(p, hc)); return a;
 }
 const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const cuantos = n => n + (n === 1 ? " producto" : " productos");
+function grid(its, hc) {
+  const g = document.createElement("div"); g.className = "grid";
+  // disponibles primero, agotados al final
+  its.slice().sort((a, b) => (b.s > 0) - (a.s > 0)).forEach(p => g.appendChild(card(p, hc)));
+  return g;
+}
+function titulo(t, n) {
+  const h2 = document.createElement("h2"); h2.textContent = t;
+  if (n) { const sm = document.createElement("small"); sm.textContent = cuantos(n); h2.appendChild(sm); }
+  return h2;
+}
+function section(t, its, hc) { const s = document.createElement("section"); s.className = "sec"; s.append(titulo(t, its.length), grid(its, hc)); return s; }
+function vacio(t) { const e = document.createElement("div"); e.className = "sec"; e.innerHTML = '<div class="grid"><div class="empty"></div></div>'; e.querySelector(".empty").textContent = t || "No encontramos ese producto. Escríbenos por WhatsApp y te ayudamos a buscarlo."; return e; }
+// Franja de B3 en «Todos»
+function band(its) {
+  const s = document.createElement("section"); s.className = "sec b3";
+  const hd = document.createElement("div"); hd.className = "b3head";
+  hd.innerHTML = '<img src="img/b3-logo-s.webp" alt="B3" width="264" height="153">';
+  hd.appendChild(titulo(its.every(p => b3Of(p) === "Perfumes") ? "Perfumes para hombre" : "Para hombre", its.length));
+  const b = document.createElement("button"); b.type = "button"; b.className = "b3go"; b.onclick = () => go(B3, "", 1);
+  b.innerHTML = (its.length > 8 ? "Ver todo en B3" : "Entrar a B3") + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  s.append(hd, grid(its.slice().sort((a, b) => (b.s > 0) - (a.s > 0)).slice(0, 8), true), b); return s;
+}
+// Sección de B3 que todavía no tiene productos
+function pronto(s) {
+  const el = document.createElement("section"), box = document.createElement("div"); el.className = "sec"; box.className = "b3soon";
+  const de = { "Busos": "los busos", "Pantalones": "los pantalones", "Correas": "las correas" }[s] || s.toLowerCase();
+  box.innerHTML = (PRONTO_IC[s] || '<img src="img/b3-logo-s.webp" alt="" width="132" height="77">') + "<h3>Muy pronto en B3</h3><p>Apenas lleguen, van a aparecer aquí. Escríbenos y te avisamos.</p>";
+  const a = document.createElement("a"); a.className = "add"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Avísame cuando lleguen";
+  a.href = wa(hola(true) + ", avísame cuando lleguen " + de + "."); box.appendChild(a);
+  el.append(titulo(b3Tit(s)), box); return el;
+}
+function filtros() {
+  const el = document.createElement("div"); el.className = "notes"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Tipo de perfume");
+  for (const k in NOTAS) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "nota"; b.setAttribute("aria-pressed", String(nota === k));
+    b.innerHTML = NOTA_IC[k] + "<span>" + k + "</span>"; b.onclick = () => { const x = el.scrollLeft; nota = nota === k ? "" : k; list(); const n = document.querySelector("#list .notes"); if (n) n.scrollLeft = x; };
+    el.appendChild(b);
+  }
+  return el;
+}
+function listB3(root, items, nq) {
+  items = items.filter(p => inB3(p, nq ? "Todo" : b3s));
+  if (nq) { root.appendChild(items.length ? section("Resultados", items, true) : vacio()); return; }
+  if (!items.length) { root.appendChild(pronto(b3s)); return; }
+  if (b3s === "Todo") { for (const s of b3Con()) root.appendChild(section(b3Tit(s), items.filter(p => inB3(p, s)), true)); return; }
+  if (b3s !== "Perfumes") { root.appendChild(section(b3Tit(b3s), items, true)); return; }
+  const its = nota ? items.filter(p => NOTAS[nota].test(norm(p.n + " " + p.d))) : items, s = section(b3Tit(b3s), its, true);
+  s.insertBefore(filtros(), s.lastChild); root.appendChild(s);
+  if (!its.length) root.appendChild(vacio("Por ahora no hay perfumes de ese tipo."));
+}
 function list() {
-  const root = document.getElementById("list"); root.textContent = "";
+  const root = G("list"); root.textContent = "";
   const nq = norm(q.trim());
-  let items = PRODUCTS.filter(p => !nq || norm(p.n + " " + p.d + " " + p.c).includes(nq));
+  let items = PRODUCTS.filter(p => !nq || texto(p).includes(nq));
+  if (cat === B3) { listB3(root, items, nq); watch(); return; }
   if (cat.startsWith("Promo")) items = items.filter(p => p.o);
   else if (cat !== "Todos") items = items.filter(p => inCat(p, cat));
-  if (cat === MEN && nota) items = items.filter(p => NOTAS[nota].test(norm(p.n + " " + p.d)));
-  const groups = (cat === "Todos" || cat.startsWith("Promo")) && !nq ? CATS.map(c => [c, items.filter(p => p.c === c)]) : [[nq ? "Resultados" : cat, items]];
-  let shown = 0;
-  for (const [title, its] of groups) {
-    if (!its.length) continue; shown += its.length;
-    const sec = document.createElement("section"); sec.className = "sec" + (title === MEN ? " men-sec" : "");
-    const h2 = document.createElement("h2"); h2.textContent = title;
-    if (title === MEN) { const sl = document.createElement("span"); sl.className = "sl"; h2.appendChild(sl); }
-    const sm = document.createElement("small"); sm.textContent = its.length + (its.length === 1 ? " producto" : " productos"); h2.appendChild(sm);
-    const g = document.createElement("div"); g.className = "grid";
-    // disponibles primero, agotados al final
-    its.slice().sort((a, b) => (b.s > 0) - (a.s > 0)).forEach(p => g.appendChild(card(p)));
-    sec.append(h2, g); root.appendChild(sec);
-  }
-  if (!shown) { const e = document.createElement("div"); e.className = "sec"; e.innerHTML = '<div class="grid"><div class="empty">No encontramos ese producto. Escríbenos por WhatsApp y te ayudamos a buscarlo.</div></div>'; root.appendChild(e); }
+  const groups = (cat === "Todos" || cat.startsWith("Promo")) && !nq ? CATS.map(c => [c, items.filter(p => c === B3 ? b3Of(p) : p.c === c)]) : [[nq ? "Resultados" : cat, items]];
+  for (const [t, its] of groups) if (its.length) root.appendChild(t === B3 ? band(its) : section(t, its));
+  const fr = root.querySelector(".sec.b3"), cards = s => s ? [...s.querySelectorAll(".card")] : [];
+  if (fr) [...cards(fr.previousElementSibling).slice(-8), ...cards(fr.nextElementSibling).slice(0, 8)].forEach(c => c.classList.add("junto"));
+  if (!root.children.length) root.appendChild(vacio());
+  watch();
 }
 function setQty(h, n) {
   const p = byH[h]; n = Math.max(0, Math.min(n, p.s));
@@ -691,7 +809,7 @@ function message() {
   const { t, full } = totals();
   const nombre = document.getElementById("nombre").value.trim();
   const nota = document.getElementById("nota").value.trim();
-  let m = "Hola Blushy 💗, quiero hacer este pedido ✨\n\n";
+  const b = soloB3(); let m = hola(b) + ", quiero hacer este pedido" + (b ? "" : " ✨") + "\n\n";
   for (const h in cart) { const p = byH[h]; m += "• " + cart[h] + " x " + p.n + " — " + fmt(price(p) * cart[h]) + "\n"; }
   m += "\nTotal: " + fmt(t);
   if (full > t) m += " (ahorro " + fmt(full - t) + ")";
@@ -714,7 +832,7 @@ function summary() {
   const ul = document.getElementById("lines"); ul.textContent = "";
   for (const h in cart) {
     const p = byH[h]; const li = document.createElement("li"); li.className = "line";
-    const im = document.createElement("img"); noPhoto(im); im.src = img(p); im.alt = "";
+    const im = document.createElement("img"); noPhoto(im, p); im.src = img(p); im.alt = "";
     const tx = document.createElement("div"); tx.style.minWidth = "0";
     const t1 = document.createElement("div"); t1.className = "t"; t1.textContent = p.n;
     const t2 = document.createElement("div"); t2.className = "u"; t2.textContent = fmt(price(p)) + " c/u";
@@ -722,7 +840,7 @@ function summary() {
   }
   if (!u) { const li = document.createElement("li"); li.className = "u"; li.textContent = "Tu pedido está vacío. Toca «Agregar» en los productos que quieras."; ul.appendChild(li); }
   const send = document.getElementById("send");
-  send.href = u ? wa(message()) : wa("Hola Blushy 💗, quiero hacer un pedido ✨");
+  send.href = u ? wa(message()) : wa(hola(cat === B3) + ", quiero hacer un pedido" + (cat === B3 ? "" : " ✨"));
 }
 function openSheet(open) {
   document.getElementById("veil").hidden = !open;
@@ -745,9 +863,8 @@ document.getElementById("q").addEventListener("input", e => { q = e.target.value
 /* Vista de producto. Se abre con #p-<código>: el botón «atrás» del celular la cierra y el enlace sirve para compartir un producto.
    fichas.json (opcional) agrega por producto: e = [["Dato","valor"],…], g = fotos extra, l = descripción larga, m = marca. */
 let curP = null, pdPushed = 0, pdPrev = null, FICHAS = {};
-const G = id => document.getElementById(id);
 const TOP = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
-const pdFix = im => { im.onerror = () => { im.onerror = null; im.src = "img/logo.png"; }; };
+const pdFix = noPhoto;
 const pdHash = () => { const m = /^#p-(.+)$/.exec(location.hash); if (!m) return ""; try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } };
 const baseName = p => p.n.split(" · ")[0];
 const varName = p => { const a = p.n.split(" · "); return a.length > 1 ? a.slice(1).join(" · ") : ""; };
@@ -766,14 +883,14 @@ function combo(p) {
 function specs(p) {
   const out = [], t = p.n + " " + p.d, f = ficha(p), v = varName(p);
   if (f.m || p.m) out.push(["Marca", f.m || p.m]);
-  out.push(["Categoría", p.c]);
+  out.push(["Categoría", catName(p)]);
   if (v) out.push([varLabel(p), varShort(p)]);
   const sz = p.c !== "Combos" && /(\d+(?:[.,]\d+)?)\s?(ml|gr?)\b/i.exec(t);
   if (sz) out.push(["Contenido", sz[1] + " " + (/ml/i.test(sz[2]) ? "ml" : "g")]);
   const un = p.c !== "Combos" && /\bx\s?(\d{1,3})\b/i.exec(t);
   if (un) out.push(["Cantidad", un[1] + " unidades"]);
   if (p.c === "Combos" && combo(p)) { const k = combo(p); out.push(["Productos", String(k.items.length)]); if (k.pack) out.push(["Empaque", cap(k.pack)]); }
-  if (p.c === "Fragancias" || p.c === MEN) {
+  if (p.c === "Fragancias" || b3Of(p) === "Perfumes") {
     const para = /unisex/i.test(p.d) ? "Unisex" : /para hombre/i.test(p.d) ? "Hombre" : /para mujer/i.test(p.d) ? "Mujer" : "";
     if (para) out.push(["Para", para]);
     const nt = /\(([^)]+)\)\s*$/.exec(p.d);
@@ -793,16 +910,20 @@ function closePd() {
   if (pdPushed > 0) {
     pdPushed--; hidePd(); try { history.back(); } catch (e) {}
     // si el navegador no retrocedió (algunos visores no guardan historial), se limpia el enlace a mano
-    setTimeout(() => { if (!curP && pdHash()) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }, 400);
+    setTimeout(() => { if (!curP && pdHash()) setUrl(); }, 400);
     return;
   }
-  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-  hidePd();
+  setUrl(); hidePd();
 }
 function syncPd() {
   const h = pdHash();
   if (h && byH[h]) { if (!curP || curP.h !== h) showPd(h); }
-  else if (curP) { pdPushed = Math.max(0, pdPushed - 1); hidePd(); }
+  else {
+    if (curP) { pdPushed = Math.max(0, pdPushed - 1); hidePd(); }
+    const s = b3Link(location.hash.slice(1));
+    if (s !== null) { if (cat !== B3 || (s && s !== b3s)) go(B3, s, 0); }
+    else if (cat === B3 && !location.hash) go("Todos", "", 0);
+  }
 }
 function hidePd() {
   if (!curP) return;
@@ -814,21 +935,21 @@ function hidePd() {
 function showPd(h) {
   const p = byH[h]; if (!p) return;
   const first = !curP; curP = p;
+  const hc = deB3(p); for (const e of [G("pd"), G("lb")]) { e.classList.toggle("b3", hc); e.classList.toggle("blu", !hc); }
   if (first) pdPrev = document.activeElement;
   const f = ficha(p), photos = [img(p)].concat((Array.isArray(f.g) ? f.g : []).filter(s => /^img\//.test(s)));
-  const im = G("pdImg"); pdFix(im); im.src = photos[0]; im.alt = p.n;
+  const im = G("pdImg"); pdFix(im, p); im.src = photos[0]; im.alt = p.n;
   const th = G("pdThumbs"); th.textContent = ""; th.hidden = photos.length < 2;
   if (photos.length > 1) photos.forEach((s, i) => {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(i === 0)); b.setAttribute("aria-label", "Foto " + (i + 1));
-    const t = document.createElement("img"); pdFix(t); t.src = s; t.alt = ""; b.appendChild(t);
-    b.onclick = () => { pdFix(im); im.src = s; [...th.children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); };
+    const t = document.createElement("img"); pdFix(t, p); t.src = s; t.alt = ""; b.appendChild(t);
+    b.onclick = () => { pdFix(im, p); im.src = s; [...th.children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); };
     th.appendChild(b);
   });
   const old = p.o ? p.p : refOf(p), tag = G("pdTag");
   tag.className = "tag" + (p.s <= 0 ? " out" : ""); tag.hidden = !(p.s <= 0 || old);
   tag.textContent = p.s <= 0 ? "Agotado" : p.o ? "−" + PCT + "%" : old ? "−" + Math.max(1, Math.round((old - p.p) / old * 100)) + "%" : "";
-  G("pdCat").textContent = p.c;
-  
+  G("pdCat").textContent = catName(p);
   G("pdPrice").textContent = fmt(price(p));
   G("pdOld").hidden = !old; G("pdOld").textContent = old ? fmt(old) : "";
   G("pdOldK").hidden = !(old && !p.o);
@@ -851,13 +972,13 @@ function showPd(h) {
   } else { const a = document.createElement("p"); a.textContent = f.l || p.d; ds.appendChild(a); }
   const dl = G("pdSpecs"); dl.textContent = "";
   specs(p).forEach(([k, v]) => { const r = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; r.append(dt, dd); dl.appendChild(r); });
-  G("pdAsk").href = wa("Hola Blushy 💗, quiero saber más de " + p.n + " ✨");
+  G("pdAsk").href = wa(hola(hc) + ", quiero saber más de " + p.n + (hc ? "" : " ✨"));
   const rail = G("pdRail"); rail.textContent = "";
-  const mine = new Set(sib.map(x => x.h)), pool = PRODUCTS.filter(x => x.c === p.c && x.s > 0 && x.h !== p.h && !mine.has(x.h));
+  const mine = new Set(sib.map(x => x.h)), pool = PRODUCTS.filter(x => afin(p, x) && x.s > 0 && x.h !== p.h && !mine.has(x.h));
   const at = pool.findIndex(x => PRODUCTS.indexOf(x) > PRODUCTS.indexOf(p)), rot = at > 0 ? pool.slice(at).concat(pool.slice(0, at)) : pool, seen = new Set();
   rot.filter(x => { const b = baseName(x); if (seen.has(b)) return false; seen.add(b); return true; }).slice(0, 8).forEach(x => {
     const b = document.createElement("button"); b.type = "button"; b.className = "pd-mini";
-    const i2 = document.createElement("img"); pdFix(i2); i2.src = img(x); i2.alt = ""; i2.loading = "lazy"; i2.width = 300; i2.height = 300;
+    const i2 = document.createElement("img"); pdFix(i2, x); i2.src = img(x); i2.alt = ""; i2.loading = "lazy"; i2.width = 300; i2.height = 300;
     const s = document.createElement("span"); s.textContent = x.n;
     const pr = document.createElement("b"); pr.textContent = fmt(price(x));
     b.append(i2, s, pr); b.onclick = () => openPd(x.h, true); rail.appendChild(b);
@@ -874,16 +995,16 @@ function paintPd() {
   const box = G("pdBuy"); box.textContent = "";
   if (p.s <= 0) {
     const a = document.createElement("a"); a.className = "ask"; a.target = "_blank"; a.rel = "noopener";
-    a.href = wa("Hola Blushy 💗, ¿cuándo vuelve a llegar " + p.n + "? ✨"); a.textContent = "Preguntar cuándo llega"; box.appendChild(a); return;
+    const hc = deB3(p); a.href = wa(hola(hc) + ", ¿cuándo vuelve a llegar " + p.n + "?" + (hc ? "" : " ✨")); a.textContent = "Preguntar cuándo llega"; box.appendChild(a); return;
   }
   const qty = cart[p.h] || 0;
-  if (!qty) { const b = document.createElement("button"); b.type = "button"; b.className = "add"; b.textContent = "Agregar al pedido"; b.onclick = () => setQty(p.h, 1); box.appendChild(b); return; }
+  if (!qty) { const b = document.createElement("button"); b.type = "button"; b.className = "add"; b.textContent = deB3(p) ? "Agregar al carrito" : "Agregar al pedido"; b.onclick = () => setQty(p.h, 1); box.appendChild(b); return; }
   const go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = "Ver mi pedido"; go.onclick = () => openSheet(true);
   box.append(stepper(p, qty), go);
 }
 function openLb() {
   if (!curP) return;
-  const im = G("lbImg"); pdFix(im); im.src = G("pdImg").src; im.alt = curP.n;
+  const im = G("lbImg"); pdFix(im, curP); im.src = G("pdImg").src; im.alt = curP.n;
   G("lb").classList.remove("zoom"); G("lbTip").textContent = "Toca la foto para acercarla"; G("lb").hidden = false;
   G("lbSc").scrollTop = 0; G("lbSc").scrollLeft = 0; G("lbX").focus({ preventScroll: true });
 }
@@ -902,15 +1023,15 @@ G("pdBack").onclick = closePd;
 G("pdCart").onclick = () => openSheet(true);
 G("pd").addEventListener("click", e => { if (e.target.id === "pd") closePd(); });
 G("pdCat").onclick = () => {
-  const c = curP && curP.c; closePd(); if (!c) return;
-  cat = c; theme(); chips(); list();
-  window.scrollTo({ top: G("list").offsetTop - 120 });
+  const p = curP; if (!p) return;
+  if (deB3(p)) { pdPushed = 0; hidePd(); go(B3, b3Of(p) || "Perfumes", 0); setUrl(); return; }
+  closePd(); go(blCat(p), "", 0);
 };
 G("pdShare").onclick = async () => {
   const p = curP; if (!p) return;
   const url = location.origin + location.pathname + "#p-" + encodeURIComponent(p.h);
   try {
-    if (navigator.share) { await navigator.share({ title: p.n, text: p.n + " en Blushy", url }); return; }
+    if (navigator.share) { await navigator.share({ title: p.n, text: p.n + (deB3(p) ? " en B3" : " en Blushy"), url }); return; }
     await navigator.clipboard.writeText(url); toast("Enlace copiado");
   } catch (e) { if (!e || e.name !== "AbortError") toast("No se pudo copiar el enlace"); }
 };
@@ -934,6 +1055,7 @@ async function load() {
     }
     try { const rr = await fetch("ref.json", { cache: "no-store" }); REF = rr.ok ? await rr.json() : {}; } catch (e) { REF = {}; }
   }
+  PRODUCTS.forEach(p => { if (p.c === "Caballeros") p.c = "B3 Perfumes"; });
   byH = Object.fromEntries(PRODUCTS.map(p => [p.h, p]));
   for (const h in cart) { const p = byH[h]; if (!p || p.s <= 0) delete cart[h]; else cart[h] = Math.min(cart[h], p.s); }
   const nP = PRODUCTS.filter(p => p.o && p.s > 0).length;
@@ -941,14 +1063,13 @@ async function load() {
   document.getElementById("pctTxt").textContent = "−" + PCT + "%";
   document.getElementById("promoPill").hidden = !(PCT > 0 && nP > 0);
   if (UPDATED) document.getElementById("upd").textContent = UPDATED;
-  ["img/logo-men.png", "img/caballeros-banner.jpg", "img/blushy-men.jpg"].forEach(s => { const i = new Image(); i.src = s; });
-  const want = norm(decodeURIComponent(location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "")).replace(/[^a-z]/g, "");
-  const hit = want && CATS.find(c => norm(c).replace(/[^a-z]/g, "") === want);
-  if (hit) { cat = hit; theme(); }
-  chips(); list(); summary();
+  const raw = location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "", dir = byH[pdHash()];
+  const s = dir && b3Of(dir) ? b3Of(dir) : dir ? null : b3Link(raw), k = plano(raw), hit = s === null && k && CATS.find(c => c !== B3 && plano(c) === k);
+  if (s !== null) { cat = B3; b3s = s || b3Ini(); if (!location.hash) setUrl(); } else if (hit) cat = hit;
+  place(); chips(); list(); summary();
   fetch("fichas.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(j => { FICHAS = j || {}; if (curP) showPd(curP.h); }).catch(() => {});
   syncPd();
-  if (hit) { const ch = [...document.querySelectorAll(".chip")].find(b => b.textContent.trim().startsWith(hit)); if (ch) ch.scrollIntoView({ inline: "center", block: "nearest" }); }
+  if (hit) showChip();
 }
 load();
 </script>
