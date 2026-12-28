@@ -661,7 +661,8 @@ function go(c, s, nav) {
 }
 function showChip() {
   const el = G("chips"), ch = el.querySelector('[aria-pressed="true"]'), bk = el.querySelector(".back"), w = bk ? bk.offsetWidth + 14 : 0;
-  if (ch) el.scrollLeft = ch.offsetLeft - w - (el.clientWidth - w - ch.offsetWidth) / 2;
+  // si cabe sin correr la barra, la barra se queda en el comienzo; si no, la categoría escogida queda en el centro
+  if (ch) el.scrollLeft = ch.offsetLeft - el.offsetLeft + ch.offsetWidth <= el.clientWidth ? 0 : ch.offsetLeft - w - (el.clientWidth - w - ch.offsetWidth) / 2;
 }
 G("brand").onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 function chips() {
@@ -680,8 +681,8 @@ function chips() {
     for (const s of [...(con.length > 1 ? ["Todo"] : []), ...b3Secs()]) add(s, s === b3s, () => go(B3, s, 1), "", "", s === "Todo" || con.includes(s) ? "" : "pronto");
     return;
   }
-  // B3 va de primeras, para que se vea sin tener que correr la barra
-  for (const c of ["Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), B3, ...CATS.filter(c => c !== B3)]) {
+  // B3 va de primera y de ahí en adelante todo lo de Blushy
+  for (const c of [B3, "Todos", ...(PRODUCTS.some(p => p.o) ? ["Promo −" + PCT + "%"] : []), ...CATS.filter(c => c !== B3)]) {
     if (c === B3) { const con = b3Con(); add(con.length > 1 ? "Hombre" : "Perfumes hombre", false, () => go(B3, "", 1), "b3c", '<img src="img/b3-logo-s.webp" alt="B3" width="38" height="22">'); }
     else if (!CATS.includes(c) || PRODUCTS.some(p => inCat(p, c))) add(c, c === cat, () => go(c, "", 1), c.startsWith("Promo") ? "promo" : "");
   }
