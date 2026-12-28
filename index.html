@@ -390,10 +390,11 @@ html.b3 .toast{background:#F3F5F8;color:#14161A;box-shadow:0 10px 24px rgba(0,0,
   body::after,.top::after{transition:opacity .5s ease}
   .top .brand img{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.3,1)}
   html.b3 .sec.b3{transition:background-color .4s ease .5s}
-  .b3pg .b3m{animation:b3a .7s ease-out both}
-  .b3pg .b3t{animation:b3b .7s cubic-bezier(.2,.8,.3,1) .12s both}
-  @keyframes b3a{from{opacity:0}}
-  @keyframes b3b{from{opacity:0;transform:translate(26px,-52%)}}
+  /* la portada entra deslizándose; nunca empieza invisible, por si el navegador no corre la animación */
+  .b3pg .b3m{animation:b3a .7s cubic-bezier(.2,.8,.3,1)}
+  .b3pg .b3t{animation:b3b .7s cubic-bezier(.2,.8,.3,1)}
+  @keyframes b3a{from{transform:translateX(-22px)}}
+  @keyframes b3b{from{transform:translate(34px,-52%)}}
 }
 </style>
 </head>
