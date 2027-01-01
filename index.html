@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Fotos y datos salen siempre de esta carpeta, aunque la dirección pase a b3/ al entrar a B3 -->
+<base href="./">
+<meta name="b3-enlace" content="b3/">
 <title>Blushy Makeup &amp; Beauty · Tienda de maquillaje en Florencia</title>
 <meta name="description" content="Maquillaje original en Florencia, Caquetá. Escoge tus productos, mira precios y disponibilidad, y haz tu pedido por WhatsApp.">
 <meta name="format-detection" content="telephone=no">
@@ -399,7 +402,10 @@ html.b3 .toast{background:#F3F5F8;color:#14161A;box-shadow:0 10px 24px rgba(0,0,
 </style>
 </head>
 <body>
-<script>/* enlace directo a B3: la página abre de una vez con su fondo y su logo */if(/^#(b3|caballeros|hombres?)\b/i.test(location.hash))document.documentElement.className="b3 b3pg"</script>
+<script>/* Datos con los que se arma la tarjeta al compartir el enlace: los de B3 cuando se está en B3 (sirve para los programas que abren la página antes de armarla) */
+function b3Meta(on){document.querySelectorAll('meta[property^="og:"]').forEach(function(m){var k=m.getAttribute("property"),o=m.getAttribute("data-o");if(o===null)m.setAttribute("data-o",o=m.content);
+m.content=!on?o:k==="og:site_name"?"B3":k==="og:title"?"B3 · Perfumes para hombre":k==="og:description"?"Perfumes importados para hombre en Florencia, Caquetá. Escoge y pide por WhatsApp.":k==="og:image"?o.replace("compartir.jpg","b3-compartir.jpg"):k==="og:url"?o+"b3/":o})}
+/* enlace directo a B3: la página abre de una vez con su fondo y su logo */if(/^#(b3|caballeros|hombres?)\b/i.test(location.hash)){document.documentElement.className="b3 b3pg";b3Meta(true)}</script>
 <header class="top">
   <div class="wrap gut">
     <div class="row">
@@ -630,21 +636,39 @@ function onMove() {
 window.addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(onMove); }, { passive: true });
 window.addEventListener("resize", onMove);
 // Entrar o salir de B3: portada, buscador, textos y pestaña del navegador
+const TOP = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
 const T0 = document.title, ICO = [...document.querySelectorAll('link[rel="icon"]')].map(l => [l, l.getAttribute("href")]);
+/* B3 tiene su propia dirección (…/tienda/b3/) para que al compartirla salga con el logo y el nombre de B3: WhatsApp arma la tarjeta con lo que
+   encuentra en esa dirección, sin abrir la tienda. Por eso dentro de B3 la barra del navegador muestra esa dirección y fuera de B3 la de Blushy.
+   <meta name="b3-enlace"> dice la carpeta (b3/, que solo reenvía a esta página) y <base> deja las fotos y los datos saliendo de la raíz.
+   Sin ese meta, o dentro de otro visor, B3 sigue yendo con #b3. */
+const B3_DIR = TOP && /^https?:$/.test(location.protocol) && (document.querySelector('meta[name="b3-enlace"]') || {}).content || "";
+const RAIZ = new URL(document.baseURI).pathname.replace(/[^/]*$/, "");
+const enRuta = () => !!B3_DIR && location.pathname === RAIZ + B3_DIR;
+const QS = () => { const u = new URLSearchParams(location.search); u.delete("cat"); const s = u.toString(); return s ? "?" + s : ""; };
+// Dirección de la página según la marca (m = B3), con lo que vaya después de #
+const ruta = (m, hash) => (B3_DIR ? RAIZ + (m ? B3_DIR : "") + QS() : location.pathname + location.search) + (hash || "");
 function place() {
   const m = cat === B3;
   ROOT.classList.toggle("b3pg", m);
   G("brand").setAttribute("aria-label", m ? "B3, inicio" : "Blushy, inicio");
+  if (B3_DIR) G("brand").setAttribute("href", ruta(m, ""));
   G("q").placeholder = m ? "Buscar en B3" : "Buscar productos";
   G("nombre").placeholder = m ? "Ej: Andrés Gómez" : "Ej: Laura Gómez";
   G("notaL").textContent = (m ? "Talla" : "Tono") + ", barrio o algo que debamos saber (opcional)";
   G("waBtn").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(hola(m));
   G("b3foot").hidden = b3s !== "Perfumes" && b3s !== "Todo";
-  if (TOP) { document.title = m ? "B3 · " + b3Tit(b3s) : T0; ICO.forEach(([l, h]) => { l.href = m ? h.replace("icono-", "b3-icono-") : h; }); }
+  if (TOP) { document.title = m ? "B3 · " + b3Tit(b3s) : T0; ICO.forEach(([l, h]) => { l.href = m ? h.replace("icono-", "b3-icono-") : h; }); b3Meta(m); }
 }
 // El enlace dice en qué sección de B3 se está: sirve para compartirla y para que «atrás» vuelva a Blushy
-const b3Hash = () => "#b3" + (b3s === b3Ini() ? "" : "-" + plano(b3s));
-const setUrl = () => { try { history.replaceState(null, "", location.pathname + location.search + (cat === B3 ? b3Hash() : "")); } catch (e) {} };
+const b3Hash = () => b3s === b3Ini() ? (B3_DIR ? "" : "#b3") : (B3_DIR ? "#" : "#b3-") + plano(b3s);
+const setUrl = () => { try { history.replaceState(null, "", ruta(cat === B3, cat === B3 ? b3Hash() : "")); } catch (e) {} };
+// Sección de B3 que pide la dirección: "" si es la entrada de B3 y null si la dirección es de Blushy
+function b3Url() {
+  const h = location.hash.slice(1);
+  if (!enRuta()) return b3Link(h);
+  return (h && b3Link("b3-" + h.replace(/^b3-?/i, ""))) || "";
+}
 // Cambiar de categoría (nav = 1 cuando la persona tocó algo; 0 cuando lo pide el enlace o el botón «atrás»)
 function go(c, s, nav) {
   const was = cat === B3, m = c === B3;
@@ -653,7 +677,11 @@ function go(c, s, nav) {
   if (m !== was) { q = ""; G("q").value = ""; }
   place(); chips(); list(); summary();
   if (nav) {
-    try { if (m && !was) location.hash = b3Hash(); else if (m) setUrl(); else if (was) history.pushState(null, "", location.pathname + location.search); } catch (e) {}
+    try {
+      if (m && !was) { if (B3_DIR) history.pushState(null, "", ruta(true, b3Hash())); else location.hash = b3Hash(); }
+      else if (m) setUrl();
+      else if (was) history.pushState(null, "", ruta(false, ""));
+    } catch (e) {}
   }
   if (m !== was) window.scrollTo(0, m || nav ? 0 : blY);
   else window.scrollTo({ top: G("list").offsetTop - 120, behavior: "smooth" });
@@ -865,7 +893,6 @@ document.getElementById("q").addEventListener("input", e => { q = e.target.value
 /* Vista de producto. Se abre con #p-<código>: el botón «atrás» del celular la cierra y el enlace sirve para compartir un producto.
    fichas.json (opcional) agrega por producto: e = [["Dato","valor"],…], g = fotos extra, l = descripción larga, m = marca. */
 let curP = null, pdPushed = 0, pdPrev = null, FICHAS = {};
-const TOP = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
 const pdFix = noPhoto;
 const pdHash = () => { const m = /^#p-(.+)$/.exec(location.hash); if (!m) return ""; try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } };
 const baseName = p => p.n.split(" · ")[0];
@@ -903,8 +930,14 @@ function specs(p) {
 }
 function openPd(h, swap) {
   if (!byH[h] || (curP && curP.h === h)) return;
-  const to = "#p-" + encodeURIComponent(h);
-  try { if (swap && curP) location.replace(to); else { location.hash = to; pdPushed++; } } catch (e) {}
+  const to = "#p-" + encodeURIComponent(h), rep = swap && curP;
+  try {
+    // un producto de B3 queda con la dirección de B3 aunque se abra desde Blushy: así su enlace se comparte con la tarjeta de B3
+    if (B3_DIR) history[rep ? "replaceState" : "pushState"](null, "", ruta(deB3(byH[h]), to));
+    else if (rep) location.replace(location.pathname + location.search + to);
+    else location.hash = to;
+    if (!rep) pdPushed++;
+  } catch (e) {}
   showPd(h);
 }
 function closePd() {
@@ -922,7 +955,7 @@ function syncPd() {
   if (h && byH[h]) { if (!curP || curP.h !== h) showPd(h); }
   else {
     if (curP) { pdPushed = Math.max(0, pdPushed - 1); hidePd(); }
-    const s = b3Link(location.hash.slice(1));
+    const s = b3Url();
     if (s !== null) { if (cat !== B3 || (s && s !== b3s)) go(B3, s, 0); }
     else if (cat === B3 && !location.hash) go("Todos", "", 0);
   }
@@ -1031,7 +1064,7 @@ G("pdCat").onclick = () => {
 };
 G("pdShare").onclick = async () => {
   const p = curP; if (!p) return;
-  const url = location.origin + location.pathname + "#p-" + encodeURIComponent(p.h);
+  const url = location.origin + (B3_DIR ? RAIZ + (deB3(p) ? B3_DIR : "") : location.pathname) + "#p-" + encodeURIComponent(p.h);
   try {
     if (navigator.share) { await navigator.share({ title: p.n, text: p.n + (deB3(p) ? " en B3" : " en Blushy"), url }); return; }
     await navigator.clipboard.writeText(url); toast("Enlace copiado");
@@ -1066,8 +1099,13 @@ async function load() {
   document.getElementById("promoPill").hidden = !(PCT > 0 && nP > 0);
   if (UPDATED) document.getElementById("upd").textContent = UPDATED;
   const raw = location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "", dir = byH[pdHash()];
-  const s = dir && b3Of(dir) ? b3Of(dir) : dir ? null : b3Link(raw), k = plano(raw), hit = s === null && k && CATS.find(c => c !== B3 && plano(c) === k);
-  if (s !== null) { cat = B3; b3s = s || b3Ini(); if (!location.hash) setUrl(); } else if (hit) cat = hit;
+  const s = dir && b3Of(dir) ? b3Of(dir) : dir ? null : enRuta() ? b3Url() : b3Link(raw), k = plano(raw), hit = s === null && k && CATS.find(c => c !== B3 && plano(c) === k);
+  if (s !== null) {
+    cat = B3; b3s = s || b3Ini();
+    // con dirección propia, B3 siempre queda en …/b3/ (también si se llegó con un enlace viejo: #b3, #caballeros, ?cat=…)
+    if (dir) { if (B3_DIR) try { history.replaceState(null, "", ruta(true, location.hash)); } catch (e) {} }
+    else if (B3_DIR || !location.hash) setUrl();
+  } else if (hit) cat = hit;
   place(); chips(); list(); summary();
   fetch("fichas.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(j => { FICHAS = j || {}; if (curP) showPd(curP.h); }).catch(() => {});
   syncPd();
